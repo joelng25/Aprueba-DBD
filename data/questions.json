@@ -11030,7 +11030,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": "TODO: verificar. La resposta marcada és B (Fals), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
+      "explicacion": "Fals. Un embedding és només un vector (array) de nombres decimals, i es pot guardar en un array normal. Els tipus especials, com el vector de PGvector, no són obligatoris per la mida: serveixen per tenir operadors de distància i índexs específics."
     },
     {
       "id": "q_517",
@@ -11048,7 +11048,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": "TODO: verificar. La resposta marcada és B (Fals), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
+      "explicacion": "Fals. Els embeddings es poden generar en local amb models oberts executats al mateix servidor o a l'ordinador de l'aplicació. Un servei al Cloud és una opció còmoda, però no és obligatori."
     },
     {
       "id": "q_518",
@@ -11066,7 +11066,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": "TODO: verificar. La resposta marcada és B (Fals), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
+      "explicacion": "Fals. La distància entre vectors (euclidiana, cosinus...) es pot calcular amb SQL estàndard o amb codi d'aplicació sobre arrays. Extensions com PGvector ho fan més còmode i ràpid, amb operadors i índexs propis, però no són imprescindibles."
     },
     {
       "id": "q_519",
@@ -11084,7 +11084,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": "TODO: verificar. La resposta marcada és B (Fals), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
+      "explicacion": "Fals. Un arbre B+ necessita un ordre total sobre els valors, i els vectors no el tenen de forma útil per trobar veïns propers. Per a cerques per similitud calen índexs específics, com HNSW o IVFFlat, que fan cerca aproximada."
     },
     {
       "id": "q_520",
@@ -11110,7 +11110,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": "TODO: verificar. La resposta marcada és A (Retrieval Augmented Generation), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
+      "explicacion": "RAG vol dir Retrieval Augmented Generation. Primer es recuperen els documents més rellevants per a la pregunta, sovint amb cerca per similitud de vectors, i després es passen com a context al model generatiu."
     },
     {
       "id": "q_521",
@@ -11128,7 +11128,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": "TODO: verificar. La resposta marcada és A (Cert), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
+      "explicacion": "Cert. En una consulta híbrida es combinen condicions relacionals amb cerca per similitud de vectors. Si les dades són en dos sistemes, cal consultar-los per separat i combinar els resultats a l'aplicació, i es perden l'optimització conjunta i les transaccions. Amb una extensió del SGBD tot es resol en una sola consulta."
     },
     {
       "id": "q_522",
@@ -11146,7 +11146,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": "TODO: verificar. La resposta marcada és A (Cert) i coincideix amb la clau del PDF, però no he trobat a les transparències disponibles el concepte per justificar-la."
+      "explicacion": "Cert. Un gestor de documents és flexible per defecte, però permet definir un esquema de validació (per exemple, amb JSON Schema) que els documents han de complir. L'esquema és opcional."
     },
     {
       "id": "q_523",
@@ -11454,7 +11454,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": "TODO: verificar. La resposta marcada és A (Cert) i coincideix amb la clau del PDF, però no he trobat a les transparències disponibles el concepte per justificar-la."
+      "explicacion": "Cert. Amb multi-versió el SGBD guarda diverses versions de cada grànul, i cada transacció llegeix la versió que correspon al seu timestamp. Així dues transaccions concurrents poden veure valors diferents del mateix grànul sense bloquejar-se."
     },
     {
       "id": "q_537",
@@ -11480,7 +11480,7 @@
         }
       ],
       "correctLetter": "C",
-      "explicacion": "TODO: verificar. La resposta marcada és C (Gestionant el fitxer com si fos cíclic) i coincideix amb la clau del PDF, però no he trobat a les transparències disponibles el concepte per justificar-la."
+      "explicacion": "C. El dietari es gestiona com un fitxer cíclic: quan arriba al final torna a començar i sobreescriu la part més antiga, que ja no es necessita (transaccions acabades amb els canvis ja escrits al disc)."
     },
     {
       "id": "q_538",
@@ -11498,7 +11498,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": "TODO: verificar. La resposta marcada és B (Fals) i coincideix amb la clau del PDF, però no he trobat a les transparències disponibles el concepte per justificar-la."
+      "explicacion": "Fals. Un backup només recupera l'estat que tenia la base de dades quan es va fer. El dietari permet refer (redo) les transaccions confirmades després del backup i desfer (undo) les que no havien acabat."
     }
   ]
 }
