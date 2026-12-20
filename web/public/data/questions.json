@@ -5796,7 +5796,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": "**Resum ràpid:** Correcta **A**: NO és un requisit que les taules de la consulta siguin subconjunt de les de la vista (està invertit).\n\n**Explicació detallada:** Per usar una MV: les taules de la vista solen ser un *subconjunt* de les de la consulta (la MV pot ser un fragment d’un join més gran); el predicat de la consulta ha d’estar subsumit pel de la vista; l’agregació de la consulta ha de ser tan alta o més que la de la vista; els agregats han de ser derivables. **A** inverteix la inclusió de taules.\n\n**Anàlisi de les opcions:** **A:** requisit fals/invertit → resposta. **B, C, D:** sí són requisits vàlids del temari.\n\n**Regla per recordar:** Taules(vista) ⊆ taules(consulta), no a l’inrevés; predicat consulta subsumit; agregació consulta ≥ vista."
+      "explicacion": "La resposta correcta és A. Les transparències de Query rewriting només demanen tres requisits: que el predicat de la consulta estigui subsumit pel de la vista, que el nivell d'agregació de la consulta sigui tan alt o més que el de la vista, i que els agregats coincideixin o es puguin calcular a partir dels de la vista. Que les taules de la consulta siguin un subconjunt de les de la vista no és cap d'aquests requisits, i per això A és l'opció que NO ho és."
     },
     {
       "id": "q_256",
@@ -5920,7 +5920,7 @@
       "id": "q_261",
       "number": 261,
       "topicId": "6.5",
-      "text": "¿Quin NO és un dels requisits per a poder reescriure una consulta en termes d'una vista materialitzada?",
+      "text": "¿Quin NO és un dels requisits per a poder rescriure una consulta en termes d'una vista materialitzada?",
       "options": [
         {
           "letter": "A",
@@ -5940,7 +5940,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": "**Resum ràpid:** Correcta **B**: el mateix requisit invertit que a q_255 (taules de la consulta ⊆ taules de la vista) NO és vàlid.\n\n**Explicació detallada:** El que cal és que la MV cobreixi les necessitats de la consulta (taules de la vista com a subconjunt útil, predicat subsumit, agregació suficientment fina a la vista, agregats derivables). **B** inverteix la inclusió de taules.\n\n**Anàlisi de les opcions:** **B:** el «NO requisit». **A, C, D:** sí ho són.\n\n**Regla per recordar:** No exigeixis taules(consulta) ⊆ taules(vista); és a l’inrevés en el cas típic."
+      "explicacion": "La resposta correcta és B. El PDF pregunta quin NO és un requisit per poder rescriure una consulta amb una vista materialitzada. Els requisits de les transparències són el predicat subsumit, el nivell d'agregació i els agregats calculables. La inclusió de taules de l'opció B no hi surt, així que B és l'opció que no és un requisit."
     },
     {
       "id": "q_262",
@@ -7064,23 +7064,23 @@
       "options": [
         {
           "letter": "A",
-          "text": "Abans de l'anàlisi sintàctica"
+          "text": "Primera"
         },
         {
           "letter": "B",
-          "text": "Abans de la comprovació de permisos"
+          "text": "Segona"
         },
         {
           "letter": "C",
-          "text": "Després de la generació del codi executable"
+          "text": "Tercera"
         },
         {
           "letter": "D",
-          "text": "Després de l'anàlisi semàntica i abans de l'execució"
+          "text": "Última"
         }
       ],
       "correctLetter": "D",
-      "explicacion": "**Resum ràpid:** La resposta és **D**: l’optimització va **després de l’anàlisi semàntica i abans de l’execució**.\n\n**Explicació detallada:** Primer cal un arbre sintàctic vàlid i una comprovació semàntica (objectes, tipus, permisos). Només amb la consulta validada té sentit reescriure-la i triar el pla físic. Després, l’execution manager executa aquest pla. No es pot optimitzar abans de saber què diu la consulta ni després d’haver generat ja el codi executable com a pas posterior a l’execució.\n\n**Anàlisi de les opcions:** **A** (abans de l’anàlisi sintàctica) i **B** (abans de permisos) anticipen massa. **C** (després de generar codi executable) arriba massa tard. **D** situa bé el pas.\n\n**Regla per recordar:** Semàntica OK → **optimització** → execució."
+      "explicacion": "La resposta correcta és D (Última). Les transparències d'optimització diuen que l'optimització és l'últim pas del processament de la consulta: el gestor ja ha rebut una sentència sintàcticament correcta i autoritzada, i l'optimitzador produeix el pla d'accés que seguirà l'execution manager. Primera, Segona i Tercera no són aquesta posició."
     },
     {
       "id": "q_318",
@@ -11012,7 +11012,7 @@
         }
       ],
       "correctLetter": "C",
-      "explicacion": null
+      "explicacion": "La resposta correcta és C. Les transparències de traducció diuen que una taula que només té els identificadors encara serveix per imposar restriccions d'integritat. Si l'esborrem i hi havia una clau forana que l'apuntava, el que es perd és aquesta restricció d'integritat."
     },
     {
       "id": "q_516",
@@ -11030,7 +11030,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "Fals. Un embedding és només un vector (array) de nombres decimals, i es pot guardar en un array normal. Els tipus especials, com el vector de PGvector, no són obligatoris per la mida: serveixen per tenir operadors de distància i índexs específics."
     },
     {
       "id": "q_517",
@@ -11048,7 +11048,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "Fals. Els embeddings es poden generar en local amb models oberts executats al mateix servidor o a l'ordinador de l'aplicació. Un servei al Cloud és una opció còmoda, però no és obligatori."
     },
     {
       "id": "q_518",
@@ -11066,7 +11066,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "Fals. La distància entre vectors (euclidiana, cosinus...) es pot calcular amb SQL estàndard o amb codi d'aplicació sobre arrays. Extensions com PGvector ho fan més còmode i ràpid, amb operadors i índexs propis, però no són imprescindibles."
     },
     {
       "id": "q_519",
@@ -11084,7 +11084,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "Fals. Un arbre B+ necessita un ordre total sobre els valors, i els vectors no el tenen de forma útil per trobar veïns propers. Per a cerques per similitud calen índexs específics, com HNSW o IVFFlat, que fan cerca aproximada."
     },
     {
       "id": "q_520",
@@ -11110,7 +11110,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "RAG vol dir Retrieval Augmented Generation. Primer es recuperen els documents més rellevants per a la pregunta, sovint amb cerca per similitud de vectors, i després es passen com a context al model generatiu."
     },
     {
       "id": "q_521",
@@ -11128,7 +11128,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "Cert. En una consulta híbrida es combinen condicions relacionals amb cerca per similitud de vectors. Si les dades són en dos sistemes, cal consultar-los per separat i combinar els resultats a l'aplicació, i es perden l'optimització conjunta i les transaccions. Amb una extensió del SGBD tot es resol en una sola consulta."
     },
     {
       "id": "q_522",
@@ -11146,7 +11146,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "Cert. Un gestor de documents és flexible per defecte, però permet definir un esquema de validació (per exemple, amb JSON Schema) que els documents han de complir. L'esquema és opcional."
     },
     {
       "id": "q_523",
@@ -11172,7 +11172,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "La resposta correcta és A (External). A l'arquitectura ANSI/SPARC el nivell extern recull els esquemes de les vistes de cada usuari. Per això hi ha més esquemes externs que l'esquema conceptual o l'intern."
     },
     {
       "id": "q_524",
@@ -11202,7 +11202,7 @@
         }
       ],
       "correctLetter": "C",
-      "explicacion": null
+      "explicacion": "La resposta correcta és C. Les transparències enumeren com a usos de les vistes simplificar esquemes complexos, simplificar consultes, amagar dades i comprovar la integritat. Simplificar el manteniment no és un d'aquests usos."
     },
     {
       "id": "q_525",
@@ -11232,7 +11232,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (View materialization). Els quatre problemes de les vistes són view expansion, query rewriting, view updating i update through views. La materialització és una manera d'implementar la vista, no un d'aquests quatre problemes."
     },
     {
       "id": "q_526",
@@ -11250,7 +11250,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "La resposta correcta és A (Cert). L'expansió d'una vista consisteix a substituir-ne la definició dins la consulta, i les transparències fan aquest pas sempre que la consulta usa una vista. Per això una vista sempre es pot expandir."
     },
     {
       "id": "q_527",
@@ -11280,7 +11280,7 @@
         }
       ],
       "correctLetter": "E",
-      "explicacion": null
+      "explicacion": "La resposta correcta és E. Les transparències de selecció de vistes materialitzades donen com a bones heurístiques materialitzar una consulta crítica, no materialitzar un successor proper, i materialitzar tant els nivells baixos com els alts. Cap de les quatre opcions anteriors és una mala heurística."
     },
     {
       "id": "q_528",
@@ -11298,7 +11298,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "La resposta correcta és A (Cert). Les transparències de disseny físic mostren que cada bloc d'una taula té una capçalera, a més dels registres i de l'espai lliure. Aquesta capçalera és metadada del bloc."
     },
     {
       "id": "q_529",
@@ -11316,7 +11316,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (Fals). L'optimització semàntica transforma la sentència SQL en una altra d'equivalent i de menys cost, usant restriccions d'integritat i lògica. El canvi de llenguatge, de SQL a arbre algebraic, el fa l'optimització sintàctica."
     },
     {
       "id": "q_530",
@@ -11334,7 +11334,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (Fals). Les transparències diuen que comprovar l'equivalència de dues consultes SQL és NP-complet, i que l'optimització semàntica només aplica casos habituals amb restriccions i lògica. Per això l'optimitzador semàntic no sempre troba la millor manera de rescriure la consulta."
     },
     {
       "id": "q_531",
@@ -11352,7 +11352,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (Fals). Les heurístiques sintàctiques busquen reduir els resultats intermedis, però les transparències mostren que l'ordre de les operacions canvia molt la mida intermèdia. Aquestes regles no garanteixen sempre un cost més baix."
     },
     {
       "id": "q_532",
@@ -11370,7 +11370,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (Fals). En un índex d'arbre multi-atribut, les transparències diuen que l'ordre dels atributs importa: no es pot avaluar una condició sobre un atribut posterior si no hi ha igualtat en els anteriors."
     },
     {
       "id": "q_533",
@@ -11388,7 +11388,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (Fals). El hash-join d'una passada necessita que una taula càpiga a memòria, però el de dues passades parteix les dues taules i només exigeix que cada part càpiga. Per això no cal que una taula sencera hi càpiga."
     },
     {
       "id": "q_534",
@@ -11406,7 +11406,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "La resposta correcta és A (Cert). Les transparències donen el cost del Sort-Match per a l'equi-join i l'anti-join, i diuen que l'algorisme només serveix per a certes comparacions. El cost depèn, doncs, de la comparació de la join."
     },
     {
       "id": "q_535",
@@ -11436,7 +11436,7 @@
         }
       ],
       "correctLetter": "D",
-      "explicacion": null
+      "explicacion": "La resposta correcta és D. La sortida del procés de millora del rendiment, segons les transparències, és el conjunt d'estructures d'accés, la normalització o desnormalització, el particionament i les vistes materialitzades. La rescriptura de cada consulta no forma part d'aquesta sortida."
     },
     {
       "id": "q_536",
@@ -11454,7 +11454,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "Cert. Amb multi-versió el SGBD guarda diverses versions de cada grànul, i cada transacció llegeix la versió que correspon al seu timestamp. Així dues transaccions concurrents poden veure valors diferents del mateix grànul sense bloquejar-se."
     },
     {
       "id": "q_537",
@@ -11480,7 +11480,7 @@
         }
       ],
       "correctLetter": "C",
-      "explicacion": null
+      "explicacion": "C. El dietari es gestiona com un fitxer cíclic: quan arriba al final torna a començar i sobreescriu la part més antiga, que ja no es necessita (transaccions acabades amb els canvis ja escrits al disc)."
     },
     {
       "id": "q_538",
@@ -11498,7 +11498,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "Fals. Un backup només recupera l'estat que tenia la base de dades quan es va fer. El dietari permet refer (redo) les transaccions confirmades després del backup i desfer (undo) les que no havien acabat."
     }
   ]
 }
