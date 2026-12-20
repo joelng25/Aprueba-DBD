@@ -7064,23 +7064,23 @@
       "options": [
         {
           "letter": "A",
-          "text": "Abans de l'anàlisi sintàctica"
+          "text": "Primera"
         },
         {
           "letter": "B",
-          "text": "Abans de la comprovació de permisos"
+          "text": "Segona"
         },
         {
           "letter": "C",
-          "text": "Després de la generació del codi executable"
+          "text": "Tercera"
         },
         {
           "letter": "D",
-          "text": "Després de l'anàlisi semàntica i abans de l'execució"
+          "text": "Última"
         }
       ],
       "correctLetter": "D",
-      "explicacion": "**Resum ràpid:** La resposta és **D**: l’optimització va **després de l’anàlisi semàntica i abans de l’execució**.\n\n**Explicació detallada:** Primer cal un arbre sintàctic vàlid i una comprovació semàntica (objectes, tipus, permisos). Només amb la consulta validada té sentit reescriure-la i triar el pla físic. Després, l’execution manager executa aquest pla. No es pot optimitzar abans de saber què diu la consulta ni després d’haver generat ja el codi executable com a pas posterior a l’execució.\n\n**Anàlisi de les opcions:** **A** (abans de l’anàlisi sintàctica) i **B** (abans de permisos) anticipen massa. **C** (després de generar codi executable) arriba massa tard. **D** situa bé el pas.\n\n**Regla per recordar:** Semàntica OK → **optimització** → execució."
+      "explicacion": "La resposta correcta és D (Última). Les transparències d'optimització diuen que l'optimització és l'últim pas del processament de la consulta: el gestor ja ha rebut una sentència sintàcticament correcta i autoritzada, i l'optimitzador produeix el pla d'accés que seguirà l'execution manager. Primera, Segona i Tercera no són aquesta posició."
     },
     {
       "id": "q_318",
