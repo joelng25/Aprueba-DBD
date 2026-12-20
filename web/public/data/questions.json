@@ -5796,7 +5796,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": "**Resum ràpid:** Correcta **A**: NO és un requisit que les taules de la consulta siguin subconjunt de les de la vista (està invertit).\n\n**Explicació detallada:** Per usar una MV: les taules de la vista solen ser un *subconjunt* de les de la consulta (la MV pot ser un fragment d’un join més gran); el predicat de la consulta ha d’estar subsumit pel de la vista; l’agregació de la consulta ha de ser tan alta o més que la de la vista; els agregats han de ser derivables. **A** inverteix la inclusió de taules.\n\n**Anàlisi de les opcions:** **A:** requisit fals/invertit → resposta. **B, C, D:** sí són requisits vàlids del temari.\n\n**Regla per recordar:** Taules(vista) ⊆ taules(consulta), no a l’inrevés; predicat consulta subsumit; agregació consulta ≥ vista."
+      "explicacion": "La resposta correcta és A. Les transparències de Query rewriting només demanen tres requisits: que el predicat de la consulta estigui subsumit pel de la vista, que el nivell d'agregació de la consulta sigui tan alt o més que el de la vista, i que els agregats coincideixin o es puguin calcular a partir dels de la vista. Que les taules de la consulta siguin un subconjunt de les de la vista no és cap d'aquests requisits, i per això A és l'opció que NO ho és."
     },
     {
       "id": "q_256",
@@ -5920,7 +5920,7 @@
       "id": "q_261",
       "number": 261,
       "topicId": "6.5",
-      "text": "¿Quin NO és un dels requisits per a poder reescriure una consulta en termes d'una vista materialitzada?",
+      "text": "¿Quin NO és un dels requisits per a poder rescriure una consulta en termes d'una vista materialitzada?",
       "options": [
         {
           "letter": "A",
@@ -5940,7 +5940,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": "**Resum ràpid:** Correcta **B**: el mateix requisit invertit que a q_255 (taules de la consulta ⊆ taules de la vista) NO és vàlid.\n\n**Explicació detallada:** El que cal és que la MV cobreixi les necessitats de la consulta (taules de la vista com a subconjunt útil, predicat subsumit, agregació suficientment fina a la vista, agregats derivables). **B** inverteix la inclusió de taules.\n\n**Anàlisi de les opcions:** **B:** el «NO requisit». **A, C, D:** sí ho són.\n\n**Regla per recordar:** No exigeixis taules(consulta) ⊆ taules(vista); és a l’inrevés en el cas típic."
+      "explicacion": "La resposta correcta és B. El PDF pregunta quin NO és un requisit per poder rescriure una consulta amb una vista materialitzada. Els requisits de les transparències són el predicat subsumit, el nivell d'agregació i els agregats calculables. La inclusió de taules de l'opció B no hi surt, així que B és l'opció que no és un requisit."
     },
     {
       "id": "q_262",
