@@ -11012,7 +11012,7 @@
         }
       ],
       "correctLetter": "C",
-      "explicacion": null
+      "explicacion": "La resposta correcta és C. Les transparències de traducció diuen que una taula que només té els identificadors encara serveix per imposar restriccions d'integritat. Si l'esborrem i hi havia una clau forana que l'apuntava, el que es perd és aquesta restricció d'integritat."
     },
     {
       "id": "q_516",
@@ -11030,7 +11030,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "TODO: verificar. La resposta marcada és B (Fals), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
     },
     {
       "id": "q_517",
@@ -11048,7 +11048,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "TODO: verificar. La resposta marcada és B (Fals), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
     },
     {
       "id": "q_518",
@@ -11066,7 +11066,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "TODO: verificar. La resposta marcada és B (Fals), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
     },
     {
       "id": "q_519",
@@ -11084,7 +11084,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "TODO: verificar. La resposta marcada és B (Fals), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
     },
     {
       "id": "q_520",
@@ -11110,7 +11110,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "TODO: verificar. La resposta marcada és A (Retrieval Augmented Generation), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
     },
     {
       "id": "q_521",
@@ -11128,7 +11128,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "TODO: verificar. La resposta marcada és A (Cert), però aquesta pregunta no surt al TestQuestions.pdf de l'arrel (22 de gener de 2026) i el concepte no surt a les transparències disponibles."
     },
     {
       "id": "q_522",
@@ -11146,7 +11146,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "TODO: verificar. La resposta marcada és A (Cert) i coincideix amb la clau del PDF, però no he trobat a les transparències disponibles el concepte per justificar-la."
     },
     {
       "id": "q_523",
@@ -11172,7 +11172,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "La resposta correcta és A (External). A l'arquitectura ANSI/SPARC el nivell extern recull els esquemes de les vistes de cada usuari. Per això hi ha més esquemes externs que l'esquema conceptual o l'intern."
     },
     {
       "id": "q_524",
@@ -11202,7 +11202,7 @@
         }
       ],
       "correctLetter": "C",
-      "explicacion": null
+      "explicacion": "La resposta correcta és C. Les transparències enumeren com a usos de les vistes simplificar esquemes complexos, simplificar consultes, amagar dades i comprovar la integritat. Simplificar el manteniment no és un d'aquests usos."
     },
     {
       "id": "q_525",
@@ -11232,7 +11232,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (View materialization). Els quatre problemes de les vistes són view expansion, query rewriting, view updating i update through views. La materialització és una manera d'implementar la vista, no un d'aquests quatre problemes."
     },
     {
       "id": "q_526",
@@ -11250,7 +11250,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "La resposta correcta és A (Cert). L'expansió d'una vista consisteix a substituir-ne la definició dins la consulta, i les transparències fan aquest pas sempre que la consulta usa una vista. Per això una vista sempre es pot expandir."
     },
     {
       "id": "q_527",
@@ -11280,7 +11280,7 @@
         }
       ],
       "correctLetter": "E",
-      "explicacion": null
+      "explicacion": "La resposta correcta és E. Les transparències de selecció de vistes materialitzades donen com a bones heurístiques materialitzar una consulta crítica, no materialitzar un successor proper, i materialitzar tant els nivells baixos com els alts. Cap de les quatre opcions anteriors és una mala heurística."
     },
     {
       "id": "q_528",
@@ -11298,7 +11298,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "La resposta correcta és A (Cert). Les transparències de disseny físic mostren que cada bloc d'una taula té una capçalera, a més dels registres i de l'espai lliure. Aquesta capçalera és metadada del bloc."
     },
     {
       "id": "q_529",
@@ -11316,7 +11316,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (Fals). L'optimització semàntica transforma la sentència SQL en una altra d'equivalent i de menys cost, usant restriccions d'integritat i lògica. El canvi de llenguatge, de SQL a arbre algebraic, el fa l'optimització sintàctica."
     },
     {
       "id": "q_530",
@@ -11334,7 +11334,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (Fals). Les transparències diuen que comprovar l'equivalència de dues consultes SQL és NP-complet, i que l'optimització semàntica només aplica casos habituals amb restriccions i lògica. Per això l'optimitzador semàntic no sempre troba la millor manera de rescriure la consulta."
     },
     {
       "id": "q_531",
@@ -11352,7 +11352,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (Fals). Les heurístiques sintàctiques busquen reduir els resultats intermedis, però les transparències mostren que l'ordre de les operacions canvia molt la mida intermèdia. Aquestes regles no garanteixen sempre un cost més baix."
     },
     {
       "id": "q_532",
@@ -11370,7 +11370,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (Fals). En un índex d'arbre multi-atribut, les transparències diuen que l'ordre dels atributs importa: no es pot avaluar una condició sobre un atribut posterior si no hi ha igualtat en els anteriors."
     },
     {
       "id": "q_533",
@@ -11388,7 +11388,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "La resposta correcta és B (Fals). El hash-join d'una passada necessita que una taula càpiga a memòria, però el de dues passades parteix les dues taules i només exigeix que cada part càpiga. Per això no cal que una taula sencera hi càpiga."
     },
     {
       "id": "q_534",
@@ -11406,7 +11406,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "La resposta correcta és A (Cert). Les transparències donen el cost del Sort-Match per a l'equi-join i l'anti-join, i diuen que l'algorisme només serveix per a certes comparacions. El cost depèn, doncs, de la comparació de la join."
     },
     {
       "id": "q_535",
@@ -11436,7 +11436,7 @@
         }
       ],
       "correctLetter": "D",
-      "explicacion": null
+      "explicacion": "La resposta correcta és D. La sortida del procés de millora del rendiment, segons les transparències, és el conjunt d'estructures d'accés, la normalització o desnormalització, el particionament i les vistes materialitzades. La rescriptura de cada consulta no forma part d'aquesta sortida."
     },
     {
       "id": "q_536",
@@ -11454,7 +11454,7 @@
         }
       ],
       "correctLetter": "A",
-      "explicacion": null
+      "explicacion": "TODO: verificar. La resposta marcada és A (Cert) i coincideix amb la clau del PDF, però no he trobat a les transparències disponibles el concepte per justificar-la."
     },
     {
       "id": "q_537",
@@ -11480,7 +11480,7 @@
         }
       ],
       "correctLetter": "C",
-      "explicacion": null
+      "explicacion": "TODO: verificar. La resposta marcada és C (Gestionant el fitxer com si fos cíclic) i coincideix amb la clau del PDF, però no he trobat a les transparències disponibles el concepte per justificar-la."
     },
     {
       "id": "q_538",
@@ -11498,7 +11498,7 @@
         }
       ],
       "correctLetter": "B",
-      "explicacion": null
+      "explicacion": "TODO: verificar. La resposta marcada és B (Fals) i coincideix amb la clau del PDF, però no he trobat a les transparències disponibles el concepte per justificar-la."
     }
   ]
 }
