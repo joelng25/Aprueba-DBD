@@ -19,6 +19,8 @@ interface TestConfig {
   kind: string;
   selectedTopicIds: string[];
   questionCount: number;
+  unansweredTopicIds?: string[];
+  flashMode?: boolean;
 }
 
 interface ResultState {

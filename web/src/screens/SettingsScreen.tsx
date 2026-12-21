@@ -58,7 +58,7 @@ export default function SettingsScreen() {
 
       <section className="mb-2">
         <h2 className="section-heading">Aparença</h2>
-        <fieldset className="fieldset-reset">
+        <fieldset className="fieldset-reset" aria-label="Aparença">
           {(["light", "dark"] as const).map((value) => (
             <label key={value} className="radio-label">
               <input
@@ -75,9 +75,9 @@ export default function SettingsScreen() {
       </section>
 
       <section className="mb-2">
-        <h2 className="section-heading">Test de 20 preguntes</h2>
+        <h2 className="section-heading">Test</h2>
         <p className="muted mb-1">Quan veure la resposta correcta:</p>
-        <fieldset className="fieldset-reset">
+        <fieldset className="fieldset-reset" aria-label="Quan mostrar la resposta correcta">
           {(["immediately", "at_end"] as const).map((value) => (
             <label key={value} className="radio-label">
               <input

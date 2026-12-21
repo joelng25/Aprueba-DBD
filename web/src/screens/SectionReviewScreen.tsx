@@ -7,10 +7,12 @@ import { useParams, Link } from "react-router-dom";
 import { getQuestionsBySection, saveUserAnswer } from "../repos";
 import type { Question, OptionLetter } from "../types";
 import QuestionCard from "../components/QuestionCard";
+import Jumper from "../components/Jumper";
 
 export default function SectionReviewScreen() {
   const { sectionEncoded } = useParams<{ sectionEncoded: string }>();
-  const section = sectionEncoded ? decodeURIComponent(sectionEncoded) : "";
+  // React Router already decodes route parameters (including literal percent signs).
+  const section = sectionEncoded ?? "";
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedLetter, setSelectedLetter] = useState<OptionLetter | null>(null);
@@ -109,20 +111,10 @@ export default function SectionReviewScreen() {
         </button>
       </div>
 
-      <p className="jumper-wrap">
-        Anar a:{" "}
-        {questions.slice(0, 20).map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            className={currentIndex === i ? "current" : ""}
-            onClick={() => { setCurrentIndex(i); setSelectedLetter(null); }}
-          >
-            {i + 1}
-          </button>
-        ))}
-        {questions.length > 20 && " …"}
-      </p>
+      <Jumper total={questions.length} current={currentIndex} onJump={(i) => {
+        setCurrentIndex(i);
+        setSelectedLetter(null);
+      }} />
 
       <p className="mt-2">
         <Link to="/topics" className="link-plain">← Tornar a temes</Link>

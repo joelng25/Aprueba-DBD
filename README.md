@@ -175,6 +175,32 @@ npm run build       # compila la web para producción
 npm run typecheck   # comprueba errores de TypeScript
 ```
 
+La CI usa Node.js 24, instala las versiones de `web/package-lock.json` con
+`npm ci --prefix web` y ejecuta `npm run validate-data`, `bun test web/tests`,
+`npm run typecheck` y `npm run build`. Bun es el ejecutor de los tests; no hay
+Rails, OAuth ni servidor de usuarios en esta aplicación.
+
+Para la comprobación opcional en navegador, inicia Vite en el puerto 5178 y
+ejecuta `node scripts/ui-smoke.cjs` con Playwright disponible. Si está instalado
+fuera del proyecto, indica su módulo mediante `PLAYWRIGHT_MODULE_PATH`; usa
+`UI_BROWSER_PATH` para un ejecutable Chromium y `UI_BASE_URL` para otro puerto.
+El script utiliza un perfil temporal y escribe sus capturas en `work/`.
+
+### Auditoría de datos (julio de 2026)
+
+El PDF incluido, fechado el 11 de julio de 2026, contiene **521 preguntas**.
+El JSON conserva **538 entradas**: las 521 del PDF, 16 repeticiones y una
+pregunta añadida (`q_74`). Los IDs y los números de la aplicación se mantienen
+para conservar el historial; `number` no es una referencia al número del PDF.
+No se han eliminado duplicados ni permutado letras de opciones existentes.
+Los subtemas siguen el índice del PDF y los tests controlan su orden.
+
+El [informe de auditoría](docs/audit-aprueba-dbd.md) detalla las correcciones y
+las decisiones pendientes. `docs/audit-pdf-reference.json` es una referencia
+congelada para los tests, con la correspondencia entre IDs y números del PDF;
+no sustituye a `data/questions.json` como fuente editable. Si se cambia de
+edición, habrá que contrastar de nuevo el PDF y actualizar esa referencia.
+
 ## 7. Preguntas frecuentes / problemas
 
 **¿Puedo simplemente actualizar el PDF (`TestQuestions.pdf`) y que se generen las preguntas solas?**

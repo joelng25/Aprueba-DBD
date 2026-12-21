@@ -102,7 +102,7 @@ export async function getQuestionsRandom(limit: number): Promise<Question[]> {
   return results;
 }
 
-/** Question IDs that have at least one incorrect user answer (for "failed" mode). */
+/** Questions whose latest answer is incorrect (the same definition used by stats). */
 export async function getFailedQuestionIds(): Promise<string[]> {
   const db = await getDb();
   const stmt = db.prepare(
@@ -245,7 +245,10 @@ export async function getStats(): Promise<Stats> {
   const totalCorrect = (row[1] as number) ?? 0;
   const totalQuestions = (row[2] as number) ?? 0;
   const failedStmt = db.prepare(
-    "SELECT COUNT(DISTINCT question_id) FROM user_answers WHERE is_correct = 0"
+    `SELECT COUNT(*) FROM (
+       SELECT is_correct, ROW_NUMBER() OVER (PARTITION BY question_id ORDER BY rowid DESC) AS rn
+       FROM user_answers
+     ) WHERE rn = 1 AND is_correct = 0`
   );
   failedStmt.step();
   const failedCount = (failedStmt.get()[0] as number) ?? 0;

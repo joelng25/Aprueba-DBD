@@ -17,3 +17,6 @@ web/dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local audit scratch files, tools and browser evidence
+/work/
