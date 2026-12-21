@@ -17,7 +17,7 @@ const QUESTIONS_JSON_URL = "/data/questions.json";
  * transparent re-import without losing their test history
  * (user_answers, test_sessions).
  */
-const DATA_VERSION = 18;
+const DATA_VERSION = 19;
 const DATA_VERSION_KEY = "data_version";
 
 export type BootstrapResult =
@@ -55,7 +55,7 @@ export async function ensureDataLoaded(): Promise<BootstrapResult> {
       stmt.step();
       const questionCount = (stmt.get()[0] as number) ?? 0;
       stmt.free();
-      return { ok: true, imported: false, topicCount: topics.length, questionCount };
+      if (questionCount > 0) return { ok: true, imported: false, topicCount: topics.length, questionCount };
     }
 
     const res = await fetch(QUESTIONS_JSON_URL);

@@ -5,6 +5,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
       - uses: oven-sh/setup-bun@v2
-      - run: bun install --cwd web
+      - run: npm ci --ignore-scripts --prefix web
+      - run: npm run validate-data
       - run: bun test web/tests
+      - run: npm run typecheck
+      - run: npm run build

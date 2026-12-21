@@ -1,26 +1,9 @@
 import Markdown from "react-markdown";
 
-const DETAIL_MARKER = "**Explicació Detallada:**";
-const ANALYSIS_MARKER = "**Anàlisi d'opcions falses:**";
-
-function stripMarker(text: string, marker: string): string {
-  return text.startsWith(marker) ? text.slice(marker.length).trim() : text;
-}
+import { splitExplanation } from "./explanation-sections";
 
 export default function ExplanationBlock({ text }: { text: string }) {
-  const detailIdx = text.indexOf(DETAIL_MARKER);
-  const analysisIdx = text.indexOf(ANALYSIS_MARKER);
-
-  const summary = detailIdx > 0 ? text.slice(0, detailIdx).trim() : text;
-
-  const detail =
-    detailIdx > 0
-      ? text
-          .slice(detailIdx, analysisIdx > detailIdx ? analysisIdx : undefined)
-          .trim()
-      : null;
-
-  const analysis = analysisIdx > 0 ? text.slice(analysisIdx).trim() : null;
+  const { summary, detail, analysis } = splitExplanation(text);
 
   return (
     <div className="explanation-box">
@@ -33,7 +16,7 @@ export default function ExplanationBlock({ text }: { text: string }) {
             <strong>Explicació detallada</strong>
           </summary>
           <div className="explanation-box__content">
-            <Markdown>{stripMarker(detail, DETAIL_MARKER)}</Markdown>
+            <Markdown>{detail}</Markdown>
           </div>
         </details>
       )}
@@ -43,7 +26,7 @@ export default function ExplanationBlock({ text }: { text: string }) {
             <strong>Anàlisi d'opcions falses</strong>
           </summary>
           <div className="explanation-box__content">
-            <Markdown>{stripMarker(analysis, ANALYSIS_MARKER)}</Markdown>
+            <Markdown>{analysis}</Markdown>
           </div>
         </details>
       )}

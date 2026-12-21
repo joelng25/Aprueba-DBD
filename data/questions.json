@@ -211,19 +211,19 @@
       "sortOrder": 34
     },
     {
-      "id": "5.6",
+      "id": "5.4",
       "title": "Managing Large Arrays",
       "section": "5 NOSQL",
       "sortOrder": 35
     },
     {
-      "id": "5.4",
+      "id": "5.5",
       "title": "Semi-structured Database Model",
       "section": "5 NOSQL",
       "sortOrder": 36
     },
     {
-      "id": "5.5",
+      "id": "5.6",
       "title": "JSON Data Type",
       "section": "5 NOSQL",
       "sortOrder": 37
@@ -2333,7 +2333,7 @@
     {
       "id": "q_88",
       "number": 88,
-      "topicId": "2.3",
+      "topicId": "2.4",
       "text": "Hi ha casos en que podem implementar una associació ternària amb simplement una clau forana (sense cap taula intermitja).",
       "options": [
         {
@@ -2351,7 +2351,7 @@
     {
       "id": "q_89",
       "number": 89,
-      "topicId": "2.3",
+      "topicId": "2.4",
       "text": "La implementació d’una associació ternària en un SGBD relacional mai genera valors null.",
       "options": [
         {
@@ -4327,7 +4327,7 @@
     {
       "id": "q_183",
       "number": 183,
-      "topicId": "4.5",
+      "topicId": "4.7",
       "text": "¿Quantes claus primàries té la taula de fets d’un esquema en estrella?",
       "options": [
         {
@@ -4835,7 +4835,7 @@
     {
       "id": "q_209",
       "number": 209,
-      "topicId": "5.4",
+      "topicId": "5.5",
       "text": "La principal diferència entre un gestor de documents i un de parelles clau-valor és que el primer aprofita l’estructura dels documents per a permetre la definició d’índexs secundaris.",
       "options": [
         {
@@ -4853,7 +4853,7 @@
     {
       "id": "q_210",
       "number": 210,
-      "topicId": "5.4",
+      "topicId": "5.5",
       "text": "XML és un model de base de dades semi-estructurat.",
       "options": [
         {
@@ -4871,7 +4871,7 @@
     {
       "id": "q_211",
       "number": 211,
-      "topicId": "5.4",
+      "topicId": "5.5",
       "text": "JSON és un model de base de dades semi-estructurat.",
       "options": [
         {
@@ -4889,7 +4889,7 @@
     {
       "id": "q_212",
       "number": 212,
-      "topicId": "5.4",
+      "topicId": "5.5",
       "text": "Quan tenim documents JSON, els hem de guardar en un SGBD relacional utilizant el tipus de dades corresponent.",
       "options": [
         {
@@ -4907,7 +4907,7 @@
     {
       "id": "q_213",
       "number": 213,
-      "topicId": "5.4",
+      "topicId": "5.5",
       "text": "Podem tenir un document JSON que compleixi la mateixa propietat de la BCNF (és a dir, cada determinant determina per ell mateix tots els atributs del document, ja sigui directa o indirectament).",
       "options": [
         {
@@ -4925,7 +4925,7 @@
     {
       "id": "q_214",
       "number": 214,
-      "topicId": "5.4",
+      "topicId": "5.5",
       "text": "Podem tenir claus primàries en documents JSON.",
       "options": [
         {
@@ -4943,7 +4943,7 @@
     {
       "id": "q_215",
       "number": 215,
-      "topicId": "5.4",
+      "topicId": "5.5",
       "text": "Podem tenir claus foranes en documents JSON.",
       "options": [
         {
@@ -4961,7 +4961,7 @@
     {
       "id": "q_216",
       "number": 216,
-      "topicId": "5.4",
+      "topicId": "5.5",
       "text": "El principal propòsit de niuar diferents instàncies en un mateix document JSON és evitar joins.",
       "options": [
         {
@@ -4979,7 +4979,7 @@
     {
       "id": "q_217",
       "number": 217,
-      "topicId": "5.3",
+      "topicId": "5.5",
       "text": "JSON és un model de base de dades semi-estructurat.",
       "options": [
         {
@@ -4997,7 +4997,7 @@
     {
       "id": "q_218",
       "number": 218,
-      "topicId": "5.5",
+      "topicId": "5.6",
       "text": "Un gestor de documents guarda sempre al disc exactament el mateix que posa a la memòria.",
       "options": [
         {
@@ -5015,7 +5015,7 @@
     {
       "id": "q_219",
       "number": 219,
-      "topicId": "5.5",
+      "topicId": "5.6",
       "text": "El tipus JSONB de PostgreSQL preserva l’ordre de les claus al document.",
       "options": [
         {
@@ -5033,7 +5033,7 @@
     {
       "id": "q_220",
       "number": 220,
-      "topicId": "5.5",
+      "topicId": "5.6",
       "text": "El tipus JSONB de PostgreSQL elimina claus duplicades al document.",
       "options": [
         {
@@ -5077,7 +5077,7 @@
     {
       "id": "q_222",
       "number": 222,
-      "topicId": "5.3",
+      "topicId": "5.5",
       "text": "El principal propòsit de niuar diferents instàncies en un mateix document JSON és evitar joins.",
       "options": [
         {
@@ -5165,7 +5165,7 @@
     {
       "id": "q_226",
       "number": 226,
-      "topicId": "5.3",
+      "topicId": "5.6",
       "text": "El tipus JSONB de PostgreSQL elimina claus duplicades al document.",
       "options": [
         {
@@ -7211,7 +7211,7 @@
     {
       "id": "q_325",
       "number": 325,
-      "topicId": "8.1",
+      "topicId": "8.2",
       "text": "L'optimització semàntica pot fer que el cost d'execució d'una consulta sigui zero.",
       "options": [
         {
@@ -8875,7 +8875,7 @@
     {
       "id": "q_413",
       "number": 413,
-      "topicId": "10.2",
+      "topicId": "10.3",
       "text": "L'algorisme de Hash-join requereix l'existència d'un índex tipus hash a priori.",
       "options": [
         {
@@ -9565,7 +9565,7 @@
     {
       "id": "q_446",
       "number": 446,
-      "topicId": "11.1",
+      "topicId": "11.3",
       "text": "¿Quin tipus d'índex és millor en cas que l'atribut indexat tingui moltes repeticions?",
       "options": [
         {
@@ -11017,7 +11017,7 @@
     {
       "id": "q_516",
       "number": 516,
-      "topicId": "5.6",
+      "topicId": "5.4",
       "text": "Els embeddings requereixen un tipus de dades especial per que ocupen molt d’espai.",
       "options": [
         {
@@ -11035,7 +11035,7 @@
     {
       "id": "q_517",
       "number": 517,
-      "topicId": "5.6",
+      "topicId": "5.4",
       "text": "Els embeddings sempre es generen en un servei al Cloud, per que requereixen xarxes neuronals molt complexes.",
       "options": [
         {
@@ -11053,7 +11053,7 @@
     {
       "id": "q_518",
       "number": 518,
-      "topicId": "5.6",
+      "topicId": "5.4",
       "text": "Només podem calcular distàncies entre vectors o arrays utilitzant extensions del SGBD com ara PGvector.",
       "options": [
         {
@@ -11071,7 +11071,7 @@
     {
       "id": "q_519",
       "number": 519,
-      "topicId": "5.6",
+      "topicId": "5.4",
       "text": "Utilitzant l’extensió PGvector, podem indexar atributs tipus vector amb un arbre B+ com qualsevol altre atribut.",
       "options": [
         {
@@ -11089,7 +11089,7 @@
     {
       "id": "q_520",
       "number": 520,
-      "topicId": "5.6",
+      "topicId": "5.4",
       "text": "¿Quin és el significat de RAG?",
       "options": [
         {
@@ -11115,7 +11115,7 @@
     {
       "id": "q_521",
       "number": 521,
-      "topicId": "5.6",
+      "topicId": "5.4",
       "text": "El problema més important d’utilitzar un sistema d’emmagatzemament específic per vectors (en comptes d’una extensió d’un SGBD relacional) apareix quan tenim consultes híbrides que requereixen accedir-los els dos.",
       "options": [
         {
@@ -11133,7 +11133,7 @@
     {
       "id": "q_522",
       "number": 522,
-      "topicId": "5.4",
+      "topicId": "5.5",
       "text": "En un gestor de documents, podem definir l’esquema que aquests han de seguir.",
       "options": [
         {

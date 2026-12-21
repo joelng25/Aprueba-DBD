@@ -3,7 +3,7 @@
  * Rutas: /, /topics, /topic/:topicId, /test, /result, /settings.
  */
 
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Link } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import Layout from "./components/Layout";
 import {
@@ -32,6 +32,7 @@ export default function App() {
           <Route path="result" element={<ResultScreen />} />
           <Route path="stats" element={<StatsScreen />} />
           <Route path="settings" element={<SettingsScreen />} />
+          <Route path="*" element={<div><h1 className="page-title">Pàgina no trobada</h1><Link to="/topics" className="link-plain">Tornar a temes</Link></div>} />
         </Route>
       </Routes>
       <Analytics />

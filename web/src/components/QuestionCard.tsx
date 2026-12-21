@@ -70,6 +70,7 @@ export default function QuestionCard({
                 data-state={state ?? undefined}
                 onClick={() => !disabled && onSelect(opt.letter)}
                 disabled={disabled}
+                aria-pressed={selectedLetter === opt.letter}
               >
                 <strong>{opt.letter}.</strong> {opt.text}
                 {isCorrect && " ✓"}
@@ -79,6 +80,11 @@ export default function QuestionCard({
           );
         })}
       </ul>
+      {showFeedback && (
+        <p role="status">
+          {selectedLetter === question.correctLetter ? "Resposta correcta." : `Resposta incorrecta. La correcta és ${question.correctLetter}.`}
+        </p>
+      )}
       {showFeedback && question.explicacion && !hideExplanation && (
         <ExplanationBlock text={question.explicacion} />
       )}

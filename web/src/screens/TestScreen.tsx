@@ -20,6 +20,7 @@ import {
 import type { Topic, Question, OptionLetter, TestSessionMode } from "../types";
 import QuestionCard from "../components/QuestionCard";
 import Jumper, { type JumperItemState } from "../components/Jumper";
+import { parseSelectedTopics } from "./test-selection";
 
 type TestMode = TestSessionMode;
 type TestKind = "by_selection" | "failed" | "unanswered";
@@ -71,8 +72,15 @@ export default function TestScreen() {
     kind?: TestKind;
     selectedTopicIds?: string[];
     questionCount?: number;
+    unansweredTopicIds?: string[];
+    flashMode?: boolean;
   } | null;
   const autoStartRef = useRef(false);
+  const startLock = useRef(false);
+  const finishLock = useRef(false);
+  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [starting, setStarting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [phase, setPhase] = useState<Phase>("config");
   const [topics, setTopics] = useState<Topic[]>([]);
   const [failedCount, setFailedCount] = useState<number | null>(null);
@@ -84,7 +92,7 @@ export default function TestScreen() {
   const [kind, setKind] = useState<TestKind>("by_selection");
   const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>(() => {
     try {
-      return JSON.parse(localStorage.getItem("test-selected-topics") ?? "[]");
+      return parseSelectedTopics(localStorage.getItem("test-selected-topics"));
     } catch {
       return [];
     }
@@ -96,15 +104,21 @@ export default function TestScreen() {
   const sectionsWithTopics = useMemo(() => groupBySection(topics), [topics]);
 
   useEffect(() => {
-    if (selectedTopicIds.length > 0) {
-      localStorage.setItem(
-        "test-selected-topics",
-        JSON.stringify(selectedTopicIds),
-      );
-    } else {
-      localStorage.removeItem("test-selected-topics");
-    }
+    try {
+      if (selectedTopicIds.length > 0) {
+        localStorage.setItem(
+          "test-selected-topics",
+          JSON.stringify(selectedTopicIds),
+        );
+      } else {
+        localStorage.removeItem("test-selected-topics");
+      }
+    } catch { /* Continue with the in-memory selection when storage is unavailable. */ }
   }, [selectedTopicIds]);
+
+  useEffect(() => () => {
+    if (flashTimer.current !== null) clearTimeout(flashTimer.current);
+  }, [phase]);
 
   const toggleTopic = (topicId: string) => {
     setSelectedTopicIds((prev) =>
@@ -146,6 +160,7 @@ export default function TestScreen() {
     ])
       .then(([t, failedIds, unansweredIds, byTopic]) => {
         setTopics(t);
+        setSelectedTopicIds(prev => prev.filter(id => t.some(topic => topic.id === id)));
         setFailedCount(failedIds.length);
         setUnansweredCount(unansweredIds.length);
         setUnansweredByTopic(byTopic);
@@ -154,19 +169,21 @@ export default function TestScreen() {
           autoStartRef.current = true;
           if (repeatState.kind) setKind(repeatState.kind);
           if (repeatState.selectedTopicIds)
-            setSelectedTopicIds(repeatState.selectedTopicIds);
+            setSelectedTopicIds(repeatState.selectedTopicIds.filter(id => t.some(topic => topic.id === id)));
           if (repeatState.questionCount !== undefined)
             setQuestionCount(repeatState.questionCount);
+          if (repeatState.unansweredTopicIds) setUnansweredTopicIds(repeatState.unansweredTopicIds);
+          if (repeatState.flashMode !== undefined) setFlashMode(repeatState.flashMode);
         }
       })
-      .catch(() => {})
+      .catch(err => setError(err instanceof Error ? err.message : String(err)))
       .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
     if (!loading && autoStartRef.current && phase === "config") {
       autoStartRef.current = false;
-      startTest();
+      void startTest();
     }
   }, [loading]);
 
@@ -184,60 +201,73 @@ export default function TestScreen() {
       if (effectiveCount === 0) return;
     }
 
-    const prefs = await getPreferences();
-    setCorrectAt(prefs.correctAt);
+    if (startLock.current) return;
+    startLock.current = true;
+    setStarting(true);
+    setError(null);
+    try {
+      const prefs = await getPreferences();
+      setCorrectAt(prefs.correctAt);
 
-    const n =
-      questionCount === ALL_QUESTIONS
-        ? Number.POSITIVE_INFINITY
-        : Math.max(1, questionCount);
-    let qs: Question[] = [];
-    const mode: TestMode = kind === "failed" ? "failed" : "by_topic";
+      const n =
+        questionCount === ALL_QUESTIONS
+          ? Number.POSITIVE_INFINITY
+          : Math.max(1, questionCount);
+      let qs: Question[] = [];
+      const mode: TestMode = kind === "failed" ? "failed" : "by_topic";
 
-    if (kind === "by_selection") {
-      const byTopic = await Promise.all(
-        selectedTopicIds.map((id) => getQuestionsByTopicId(id)),
-      );
-      const merged = byTopic.flat().sort((a, b) => a.number - b.number);
-      const unique = Array.from(new Map(merged.map((q) => [q.id, q])).values());
-      qs = shuffle(unique).slice(0, n);
-    } else if (kind === "unanswered") {
-      const ids = await getUnansweredQuestionIds(
-        unansweredTopicIds.length > 0 ? unansweredTopicIds : undefined,
-      );
-      const limited = shuffle(ids).slice(0, n);
-      const resolved = await Promise.all(
-        limited.map((id) => getQuestionById(id)),
-      );
-      qs = resolved.filter((q): q is Question => q != null);
-    } else {
-      const ids = await getFailedQuestionIds();
-      const limited = ids.slice(0, n);
-      const resolved = await Promise.all(
-        limited.map((id) => getQuestionById(id)),
-      );
-      qs = resolved.filter((q): q is Question => q != null);
+      if (kind === "by_selection") {
+        const byTopic = await Promise.all(
+          selectedTopicIds.map((id) => getQuestionsByTopicId(id)),
+        );
+        const merged = byTopic.flat().sort((a, b) => a.number - b.number);
+        const unique = Array.from(new Map(merged.map((q) => [q.id, q])).values());
+        qs = shuffle(unique).slice(0, n);
+      } else if (kind === "unanswered") {
+        const ids = await getUnansweredQuestionIds(
+          unansweredTopicIds.length > 0 ? unansweredTopicIds : undefined,
+        );
+        const limited = shuffle(ids).slice(0, n);
+        const resolved = await Promise.all(
+          limited.map((id) => getQuestionById(id)),
+        );
+        qs = resolved.filter((q): q is Question => q != null);
+      } else {
+        const ids = await getFailedQuestionIds();
+        const limited = ids.slice(0, n);
+        const resolved = await Promise.all(
+          limited.map((id) => getQuestionById(id)),
+        );
+        qs = resolved.filter((q): q is Question => q != null);
+      }
+
+      if (qs.length === 0) {
+        setError("No hi ha preguntes disponibles per a aquesta selecció.");
+        return;
+      }
+
+      const sessionIdNew = await saveTestSession({
+        mode,
+        topicId: null,
+        totalQuestions: qs.length,
+        correctCount: 0,
+        startedAt: new Date().toISOString(),
+        finishedAt: null,
+      });
+
+      setQuestions(qs);
+      setSessionId(sessionIdNew);
+      setCurrentIndex(0);
+      setSelectedLetter(null);
+      setAnswers([]);
+      finishLock.current = false;
+      setPhase("running");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      startLock.current = false;
+      setStarting(false);
     }
-
-    if (qs.length === 0) {
-      return;
-    }
-
-    const sessionIdNew = await saveTestSession({
-      mode,
-      topicId: null,
-      totalQuestions: qs.length,
-      correctCount: 0,
-      startedAt: new Date().toISOString(),
-      finishedAt: null,
-    });
-
-    setQuestions(qs);
-    setSessionId(sessionIdNew);
-    setCurrentIndex(0);
-    setSelectedLetter(null);
-    setAnswers([]);
-    setPhase("running");
   };
 
   const handleSelectOption = (letter: OptionLetter) => {
@@ -265,9 +295,9 @@ export default function TestScreen() {
 
     // Flash mode: auto-advance after brief delay
     if (flashMode && correctAt === "immediately") {
-      setTimeout(() => {
+      flashTimer.current = setTimeout(() => {
         if (currentIndex >= questions.length - 1) {
-          finishTest(newAnswers);
+          void finishTest(newAnswers);
         } else {
           setCurrentIndex((i) => i + 1);
           setSelectedLetter(null);
@@ -310,30 +340,37 @@ export default function TestScreen() {
   };
 
   const finishTest = async (allAnswers: AnswerRecord[]) => {
-    if (!sessionId) return;
-    const correctTotal = allAnswers.filter((a) => a.isCorrect).length;
-    await updateTestSession(sessionId, {
-      correctCount: correctTotal,
-      finishedAt: new Date().toISOString(),
-    });
-    const allAnswerItems = allAnswers.map((a) => {
-      const q = questions.find((x) => x.id === a.questionId)!;
-      return {
-        question: q,
-        selectedLetter: a.selectedLetter,
-        correctLetter: q.correctLetter,
-        explicacion: q.explicacion,
-        isCorrect: a.isCorrect,
-      };
-    });
-    navigate("/result", {
-      state: {
+    if (!sessionId || finishLock.current) return;
+    finishLock.current = true;
+    setError(null);
+    try {
+      const correctTotal = allAnswers.filter((a) => a.isCorrect).length;
+      await updateTestSession(sessionId, {
         correctCount: correctTotal,
-        totalQuestions: questions.length,
-        allAnswers: allAnswerItems,
-        testConfig: { kind, selectedTopicIds, questionCount },
-      },
-    });
+        finishedAt: new Date().toISOString(),
+      });
+      const allAnswerItems = allAnswers.map((a) => {
+        const q = questions.find((x) => x.id === a.questionId)!;
+        return {
+          question: q,
+          selectedLetter: a.selectedLetter,
+          correctLetter: q.correctLetter,
+          explicacion: q.explicacion,
+          isCorrect: a.isCorrect,
+        };
+      });
+      navigate("/result", {
+        state: {
+          correctCount: correctTotal,
+          totalQuestions: questions.length,
+          allAnswers: allAnswerItems,
+          testConfig: { kind, selectedTopicIds, questionCount, unansweredTopicIds, flashMode },
+        },
+      });
+    } catch (err) {
+      finishLock.current = false;
+      setError(err instanceof Error ? err.message : String(err));
+    }
   };
 
   if (phase === "running" && questions.length > 0) {
@@ -373,6 +410,18 @@ export default function TestScreen() {
             showCorrectAnswer={correctAt === "immediately"}
             hideExplanation
           />
+          {error && <p role="alert" className="alert-error">{error}</p>}
+          {correctAt === "at_end" && answered && (
+            <button type="button" className="btn btn--primary" onClick={() => {
+              if (currentIndex === questions.length - 1) void finishTest(answers);
+              else goNext();
+            }}>
+              {currentIndex === questions.length - 1 ? "Veure resultat" : "Següent →"}
+            </button>
+          )}
+          {correctAt === "immediately" && allAnswered && error && (
+            <button type="button" className="btn btn--primary" onClick={() => finishTest(answers)}>Tornar a desar el resultat</button>
+          )}
           <p className="mt-2">
             <button
               type="button"
@@ -388,6 +437,7 @@ export default function TestScreen() {
 
     return (
       <div className="test-running">
+        {error && <p role="alert" className="alert-error">{error}</p>}
         <div className="test-progress">
           <div
             className="test-progress__bar"
@@ -460,13 +510,17 @@ export default function TestScreen() {
   if (loading) return <p className="muted">Carregant…</p>;
 
   const canStart =
-    (kind === "by_selection" && selectedTopicIds.length > 0) ||
+    (kind === "by_selection" && selectedTopicIds.some(id => topics.some(t => t.id === id))) ||
     (kind === "failed" && (failedCount ?? 0) > 0) ||
-    (kind === "unanswered" && (unansweredCount ?? 0) > 0);
+    (kind === "unanswered" && (unansweredTopicIds.length > 0
+      ? unansweredTopicIds.reduce((sum, id) => sum + (unansweredByTopic[id] ?? 0), 0)
+      : (unansweredCount ?? 0)) > 0);
 
   return (
     <div className="test-config">
       <h1 className="page-title">Fer test</h1>
+      {error && <p role="alert" className="alert-error">{error}</p>}
+      {topics.length === 0 && <p role="status" className="muted">No hi ha temes disponibles.</p>}
       <p className="test-config__intro muted">
         Tria una opció i el nombre de preguntes. Si hi ha menys preguntes a la
         selecció, s'usaran totes.
@@ -477,6 +531,7 @@ export default function TestScreen() {
           type="button"
           className={`test-option ${kind === "by_selection" ? "test-option--active" : ""}`}
           onClick={() => setKind("by_selection")}
+          aria-pressed={kind === "by_selection"}
         >
           <span className="test-option__radio" />
           <div>
@@ -545,6 +600,7 @@ export default function TestScreen() {
               if (questionCount === ALL_QUESTIONS) setQuestionCount(50);
             }
           }}
+          aria-pressed={kind === "failed"}
           disabled={(failedCount ?? 0) === 0}
         >
           <span className="test-option__radio" />
@@ -555,15 +611,6 @@ export default function TestScreen() {
                 ? "Fes un test abans per tenir errors"
                 : `${questionCount === ALL_QUESTIONS ? failedCount : Math.min(failedCount!, questionCount)} per repassar`}
             </span>
-            {(failedCount ?? 0) > 0 && kind === "failed" && (
-              <Link
-                to="/review/failed"
-                className="link-plain test-option__inline-link"
-                onClick={(e) => e.stopPropagation()}
-              >
-                Repassar en ordre →
-              </Link>
-            )}
           </div>
         </button>
 
@@ -576,6 +623,7 @@ export default function TestScreen() {
               if (questionCount === ALL_QUESTIONS) setQuestionCount(50);
             }
           }}
+          aria-pressed={kind === "unanswered"}
           disabled={(unansweredCount ?? 0) === 0}
         >
           <span className="test-option__radio" />
@@ -588,6 +636,9 @@ export default function TestScreen() {
             </span>
           </div>
         </button>
+        {(failedCount ?? 0) > 0 && kind === "failed" && (
+          <Link to="/review/failed" className="link-plain test-option__inline-link">Repassar en ordre →</Link>
+        )}
         {kind === "unanswered" && (unansweredCount ?? 0) > 0 && (
           <div className="test-option__extra test-selection">
             {unansweredTopicIds.length > 0 && (
@@ -721,9 +772,9 @@ export default function TestScreen() {
           type="button"
           className="btn btn--primary btn--large"
           onClick={startTest}
-          disabled={!canStart}
+          disabled={!canStart || starting}
         >
-          {flashMode ? "⚡ Començar Flash" : "Començar test"}
+          {starting ? "Preparant…" : flashMode ? "⚡ Començar Flash" : "Començar test"}
         </button>
       </div>
     </div>

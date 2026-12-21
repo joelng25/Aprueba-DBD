@@ -5,7 +5,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
-import { getPreferences, setPreferences } from "../repos";
+import { ensureDataLoaded, getPreferences, setPreferences, type BootstrapResult } from "../repos";
 import type { CorrectAt, Theme } from "../types";
 
 const GITHUB_REPO = "https://github.com/joelng25/Aprueba-DBD";
@@ -28,13 +28,24 @@ export default function Layout() {
   const [correctAt, setCorrectAt] = useState<CorrectAt>("immediately");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const [bootstrap, setBootstrap] = useState<BootstrapResult | null>(null);
 
   useEffect(() => {
-    getPreferences().then((prefs) => {
-      setTheme(prefs.theme);
-      setCorrectAt(prefs.correctAt);
-      document.documentElement.setAttribute("data-theme", prefs.theme);
+    let active = true;
+    ensureDataLoaded().then(async (result) => {
+      if (!active) return;
+      setBootstrap(result);
+      if (!result.ok) return;
+      const prefs = await getPreferences();
+      if (active) {
+        setTheme(prefs.theme);
+        setCorrectAt(prefs.correctAt);
+        document.documentElement.setAttribute("data-theme", prefs.theme);
+      }
+    }).catch((error) => {
+      if (active) setBootstrap({ ok: false, error: String(error) });
     });
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
@@ -45,7 +56,17 @@ export default function Layout() {
       }
     };
     document.addEventListener("click", close);
-    return () => document.removeEventListener("click", close);
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSettingsOpen(false);
+        panelRef.current?.querySelector("button")?.focus();
+      }
+    };
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("click", close);
+      document.removeEventListener("keydown", escape);
+    };
   }, [settingsOpen]);
 
   const handleTheme = (value: Theme) => {
@@ -61,12 +82,14 @@ export default function Layout() {
 
   return (
     <div className="app-wrap">
-      <nav className="nav">
+      <a href="#main-content" className="skip-link">Saltar al contingut</a>
+      <nav className="nav" aria-label="Navegació principal">
         {NAV.map(({ to, label }) => (
           <Link
             key={to}
             to={to}
             className={`nav-link ${location.pathname === to ? "nav-link--active" : ""}`}
+            aria-current={location.pathname === to ? "page" : undefined}
           >
             {label}
           </Link>
@@ -78,11 +101,12 @@ export default function Layout() {
             onClick={() => setSettingsOpen((o) => !o)}
             title="Ajustos"
             aria-expanded={settingsOpen}
+            aria-controls="settings-panel"
           >
             ⚙ Ajustos
           </button>
           {settingsOpen && (
-            <div className="settings-panel">
+            <div className="settings-panel" id="settings-panel">
               <div className="settings-panel__row">
                 <span className="settings-panel__label">Aparença</span>
                 <div className="settings-panel__options">
@@ -121,8 +145,12 @@ export default function Layout() {
           )}
         </div>
       </nav>
-      <main>
-        <Outlet />
+      <main id="main-content" tabIndex={-1}>
+        {bootstrap === null ? (
+          <p role="status" className="muted">Carregant base de dades…</p>
+        ) : !bootstrap.ok ? (
+          <p role="alert" className="alert-error"><strong>Error:</strong> {bootstrap.error}</p>
+        ) : <Outlet />}
       </main>
       <footer className="app-footer">
         <p className="app-footer__name">

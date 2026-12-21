@@ -45,6 +45,7 @@ export default function TopicsScreen() {
   return (
     <div>
       <h1 className="page-title">Temes</h1>
+      {sections.length === 0 && <p role="status" className="muted">No hi ha temes disponibles.</p>}
 
       {sections.map(({ section, topics: sectionTopics }) => (
         <section key={section} className="card card--section">
@@ -62,7 +63,7 @@ export default function TopicsScreen() {
             {sectionTopics.map((t) => (
               <li key={t.id} className="list-item-row">
                 <span className="muted">{t.title}</span>
-                <Link to={`/topic/${t.id}`} className="link-plain">
+                <Link to={`/topic/${t.id}`} className="link-plain" aria-label={`Repàs del subtema ${t.title}`}>
                   Repàs subtema →
                 </Link>
               </li>

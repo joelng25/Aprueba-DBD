@@ -35,6 +35,8 @@ export default function Jumper({ total, current, onJump, getState }: JumperProps
             type="button"
             className={current === idx ? "current" : ""}
             data-state={state}
+            aria-current={current === idx ? "true" : undefined}
+            aria-label={`Anar a la pregunta ${idx + 1}${state === "correct" ? ", correcta" : state === "wrong" ? ", incorrecta" : state === "answered" ? ", resposta" : ""}`}
             onClick={() => onJump(idx)}
           >
             {idx + 1}
