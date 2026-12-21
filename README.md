@@ -176,7 +176,7 @@ npm run typecheck   # comprueba errores de TypeScript
 ```
 
 La CI usa Node.js 24, instala las versiones de `web/package-lock.json` con
-`npm ci --prefix web` y ejecuta `npm run validate-data`, `bun test web/tests`,
+`npm ci --ignore-scripts --prefix web` y ejecuta `npm run validate-data`, `bun test web/tests`,
 `npm run typecheck` y `npm run build`. Bun es el ejecutor de los tests; no hay
 Rails, OAuth ni servidor de usuarios en esta aplicación.
 

@@ -146,7 +146,9 @@ Entorn executat: Windows, Node.js 24.22.1, npm 11.19.1, Python 3.14.10, Bun 1.5.
 | npm audit --prefix web | 12 avisos inicials → 2 pendents (1 crítica, 1 moderada); sortida 1 esperada |
 | TestQuestions.pdf | Hash idèntic al de la base; sense canvis |
 
-La CI abans només executava Bun i instal·lava dependències amb bun install, mentre el README documentava npm ci. Ara CI i README utilitzen el lockfile npm i executen validació, tests, TypeScript i build. La nova CI no s’ha executat remotament perquè no s’ha fet push.
+La CI abans només executava Bun i instal·lava dependències amb bun install, mentre el README documentava npm ci. Ara CI i README utilitzen el lockfile npm i executen validació, tests, TypeScript i build.
+
+En obrir la PR #4 s’ha verificat també la CI remota. La integració amb main només ha requerit conservar DATA_VERSION 19 davant la versió 18. SonarCloud ha detectat dues incidències noves: instal·lació sense --ignore-scripts i una crida asíncrona sense retorn explícit. S’han corregit amb npm ci --ignore-scripts i void a les crides d’inici/finalització que gestionen internament els errors.
 
 Els tests de navegador comproven:
 

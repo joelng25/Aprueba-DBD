@@ -183,7 +183,7 @@ export default function TestScreen() {
   useEffect(() => {
     if (!loading && autoStartRef.current && phase === "config") {
       autoStartRef.current = false;
-      startTest();
+      void startTest();
     }
   }, [loading]);
 
@@ -297,7 +297,7 @@ export default function TestScreen() {
     if (flashMode && correctAt === "immediately") {
       flashTimer.current = setTimeout(() => {
         if (currentIndex >= questions.length - 1) {
-          finishTest(newAnswers);
+          void finishTest(newAnswers);
         } else {
           setCurrentIndex((i) => i + 1);
           setSelectedLetter(null);
@@ -413,7 +413,7 @@ export default function TestScreen() {
           {error && <p role="alert" className="alert-error">{error}</p>}
           {correctAt === "at_end" && answered && (
             <button type="button" className="btn btn--primary" onClick={() => {
-              if (currentIndex === questions.length - 1) finishTest(answers);
+              if (currentIndex === questions.length - 1) void finishTest(answers);
               else goNext();
             }}>
               {currentIndex === questions.length - 1 ? "Veure resultat" : "Següent →"}
