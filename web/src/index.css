@@ -110,6 +110,23 @@ body {
   color: var(--text);
 }
 
+.app-footer__people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.app-footer__person {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-footer__person .app-footer__links {
+  margin-top: auto;
+}
+
 .app-footer__links {
   display: flex;
   justify-content: center;
