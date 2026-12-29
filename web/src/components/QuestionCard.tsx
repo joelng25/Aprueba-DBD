@@ -10,6 +10,9 @@ interface QuestionCardProps {
   question: Question;
   selectedLetter: OptionLetter | null;
   onSelect: (letter: OptionLetter) => void;
+  /** Only supplied when the corresponding navigation button is available. */
+  onPrevious?: () => void;
+  onNext?: () => void;
   disabled?: boolean;
   /** Si false (modo "al final"), no se muestra la correcta ni la explicación hasta el final del test. */
   showCorrectAnswer?: boolean;
@@ -41,6 +44,8 @@ export default function QuestionCard({
   question,
   selectedLetter,
   onSelect,
+  onPrevious,
+  onNext,
   disabled = false,
   showCorrectAnswer = true,
   hideExplanation = false,
@@ -53,13 +58,21 @@ export default function QuestionCard({
   );
 
   useEffect(() => {
-    if (answered || disabled) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.repeat || event.isComposing ||
           event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
       const target = event.target;
       if (target instanceof Element &&
           target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+      const key = event.key.toLowerCase();
+      const navigate = key === "arrowleft" || key === "a" ? onPrevious
+        : key === "arrowright" || key === "d" ? onNext : undefined;
+      if (navigate) {
+        event.preventDefault();
+        navigate();
+        return;
+      }
+      if (answered || disabled) return;
       if (!/^[1-9]$/.test(event.key)) return;
       const option = options[Number(event.key) - 1];
       if (!option) return;
@@ -68,7 +81,7 @@ export default function QuestionCard({
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [answered, disabled, options, onSelect]);
+  }, [answered, disabled, options, onSelect, onPrevious, onNext]);
 
   return (
     <div className="question-card">

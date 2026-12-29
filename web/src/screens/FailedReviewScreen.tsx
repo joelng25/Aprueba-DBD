@@ -107,6 +107,8 @@ export default function FailedReviewScreen() {
         selectedLetter={selectedLetter}
         onSelect={handleSelectOption}
         disabled={answered}
+        onPrevious={currentIndex > 0 ? goPrev : undefined}
+        onNext={currentIndex < questions.length - 1 ? goNext : undefined}
       />
 
       <div className="nav-questions">

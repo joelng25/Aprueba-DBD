@@ -409,6 +409,8 @@ export default function TestScreen() {
             disabled={answered}
             showCorrectAnswer={correctAt === "immediately"}
             hideExplanation
+            // Immediate feedback has no manual navigation, including during its timer.
+            onNext={correctAt === "at_end" && answered && currentIndex < questions.length - 1 ? goNext : undefined}
           />
           {error && <p role="alert" className="alert-error">{error}</p>}
           {correctAt === "at_end" && answered && (
@@ -463,6 +465,8 @@ export default function TestScreen() {
           onSelect={handleSelectOption}
           disabled={answered}
           showCorrectAnswer={correctAt === "immediately"}
+          onPrevious={currentIndex > 0 ? goPrev : undefined}
+          onNext={currentIndex < questions.length - 1 ? goNext : undefined}
         />
 
         <div className="nav-questions">

@@ -16,6 +16,7 @@ export default function SectionReviewScreen() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedLetter, setSelectedLetter] = useState<OptionLetter | null>(null);
+  const [answers, setAnswers] = useState<Record<string, OptionLetter>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -28,6 +29,7 @@ export default function SectionReviewScreen() {
     setError(null);
     setCurrentIndex(0);
     setSelectedLetter(null);
+    setAnswers({});
     getQuestionsBySection(section)
       .then(setQuestions)
       .catch((err) => setError(err instanceof Error ? err.message : String(err)))
@@ -40,6 +42,7 @@ export default function SectionReviewScreen() {
     if (!question) return;
     const isCorrect = letter === question.correctLetter;
     setSelectedLetter(letter);
+    setAnswers(prev => ({ ...prev, [question.id]: letter }));
     saveUserAnswer({
       questionId: question.id,
       selectedLetter: letter,
@@ -48,6 +51,14 @@ export default function SectionReviewScreen() {
       answeredAt: new Date().toISOString(),
     }).catch((err) => console.error("saveUserAnswer failed:", err));
   };
+
+  const goTo = (index: number) => {
+    if (index < 0 || index >= questions.length) return;
+    setCurrentIndex(index);
+    setSelectedLetter(answers[questions[index].id] ?? null);
+  };
+  const goPrev = () => goTo(currentIndex - 1);
+  const goNext = () => goTo(currentIndex + 1);
 
   if (!section) {
     return (
@@ -84,16 +95,15 @@ export default function SectionReviewScreen() {
         selectedLetter={selectedLetter}
         onSelect={handleSelectOption}
         disabled={answered}
+        onPrevious={currentIndex > 0 ? goPrev : undefined}
+        onNext={currentIndex < questions.length - 1 ? goNext : undefined}
       />
 
       <div className="nav-questions">
         <button
           type="button"
           className="btn btn--secondary"
-          onClick={() => {
-            setCurrentIndex((i) => Math.max(0, i - 1));
-            setSelectedLetter(null);
-          }}
+          onClick={goPrev}
           disabled={currentIndex === 0}
         >
           ← Anterior
@@ -101,20 +111,14 @@ export default function SectionReviewScreen() {
         <button
           type="button"
           className="btn btn--secondary"
-          onClick={() => {
-            setCurrentIndex((i) => Math.min(questions.length - 1, i + 1));
-            setSelectedLetter(null);
-          }}
+          onClick={goNext}
           disabled={currentIndex === questions.length - 1}
         >
           Següent →
         </button>
       </div>
 
-      <Jumper total={questions.length} current={currentIndex} onJump={(i) => {
-        setCurrentIndex(i);
-        setSelectedLetter(null);
-      }} />
+      <Jumper total={questions.length} current={currentIndex} onJump={goTo} />
 
       <p className="mt-2">
         <Link to="/topics" className="link-plain">← Tornar a temes</Link>
