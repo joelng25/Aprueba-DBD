@@ -6,6 +6,8 @@ Esta guía explica cómo mantener el contenido (añadir/editar preguntas y gener
 
 La web muestra las opciones de respuesta en un orden aleatorio para cada pregunta; sus letras y la respuesta correcta se conservan para corregirlas correctamente.
 
+También puedes responder con las teclas 1, 2, 3… de la fila de números o del teclado numérico: cada número corresponde a la posición visible indicada junto a la opción, aunque las letras estén mezcladas. Los atajos se desactivan al responder o mientras escribes en un campo editable, y no cambian de pregunta.
+
 ## Origen y aportación
 
 Este repositorio es un fork de [HugoNienhausen/Aprueba-DBD](https://github.com/HugoNienhausen/Aprueba-DBD). La base de la aplicación y el material original proceden de ese proyecto; el historial de GitHub conserva su autoría. En este fork se han añadido mejoras de instalación desde la raíz, validación de preguntas y actualización segura del contenido. Consulta la comparación entre repositorios para atribuir cambios concretos; no se reclama autoría del material original.

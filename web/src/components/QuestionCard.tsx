@@ -4,7 +4,7 @@
 
 import ExplanationBlock from "./ExplanationBlock";
 import type { Question, OptionLetter } from "../types";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 
 interface QuestionCardProps {
   question: Question;
@@ -52,13 +52,31 @@ export default function QuestionCard({
     [question.id, question.options]
   );
 
+  useEffect(() => {
+    if (answered || disabled) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat || event.isComposing ||
+          event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+      const target = event.target;
+      if (target instanceof Element &&
+          target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+      if (!/^[1-9]$/.test(event.key)) return;
+      const option = options[Number(event.key) - 1];
+      if (!option) return;
+      event.preventDefault();
+      onSelect(option.letter);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [answered, disabled, options, onSelect]);
+
   return (
     <div className="question-card">
       <p className="question-card__text">
         Pregunta {question.number}. {question.text}
       </p>
       <ul className="options-list">
-        {options.map((opt) => {
+        {options.map((opt, index) => {
           const state = getOptionState(opt.letter, selectedLetter, question.correctLetter, showFeedback);
           const isCorrect = state === "correct";
           const showWrong = state === "wrong";
@@ -71,7 +89,9 @@ export default function QuestionCard({
                 onClick={() => !disabled && onSelect(opt.letter)}
                 disabled={disabled}
                 aria-pressed={selectedLetter === opt.letter}
+                aria-keyshortcuts={String(index + 1)}
               >
+                <kbd className="option-key">{index + 1}</kbd>{" "}
                 <strong>{opt.letter}.</strong> {opt.text}
                 {isCorrect && " ✓"}
                 {showWrong && " ✗"}
