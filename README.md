@@ -4,7 +4,7 @@ App web para repasar preguntas tipo test de la asignatura **Disseny de Bases de 
 
 Esta guía explica cómo mantener el contenido (añadir/editar preguntas y generar sus explicaciones) sin tener que tocar el código de la web.
 
-La web muestra las opciones de respuesta en un orden aleatorio para cada pregunta; sus letras y la respuesta correcta se conservan para corregirlas correctamente.
+La web muestra las opciones de respuesta en un orden aleatorio para cada pregunta, excepto en las preguntas de verdadero o falso, que conservan el orden original. Sus letras y la respuesta correcta se conservan para corregirlas correctamente.
 
 También puedes responder con las teclas 1, 2, 3… de la fila de números o del teclado numérico: cada número corresponde a la posición visible indicada junto a la opción, aunque las letras estén mezcladas. Los números se desactivan al responder.
 
