@@ -1,0 +1,26 @@
+{
+  "id": "q_74",
+  "number": 74,
+  "topicId": "2.2",
+  "text": "En una associació binària de multiplicitat 1-*, la clau forana es posa a la taula del costat...",
+  "options": [
+    {
+      "letter": "A",
+      "text": "1"
+    },
+    {
+      "letter": "B",
+      "text": "Depèn de quin tingui zero"
+    },
+    {
+      "letter": "C",
+      "text": "*"
+    },
+    {
+      "letter": "D",
+      "text": "Qualsevol dels dos"
+    }
+  ],
+  "correctLetter": "C",
+  "explicacion": "**Resum ràpid:**\nLa resposta correcta és C: en una 1-*, la FK va al costat “*”.\n\n**Explicació detallada:**\nEn una associació binària 1-* (un a molts), cada instància del costat “*” apunta a com a màxim una del costat “1”. Per tant, la clau forana es col·loca a la taula del costat “*”, referenciant la PK del costat “1”. Posar-la al costat “1” obligaria a guardar molts identificadors en una sola fila (impossible sense multivaluar).\n\n**Anàlisi de les opcions:**\nA és el costat equivocat. B confon opcionalitat (0) amb ubicació de la FK. D només té sentit en 1-1.\n\n**Regla per recordar:**\n1-* ⇒ FK al costat molts (*)."
+}

@@ -14,7 +14,7 @@ Para navegar, usa la flecha izquierda o A para ir a la anterior, y la flecha der
 
 Este repositorio es un fork de [HugoNienhausen/Aprueba-DBD](https://github.com/HugoNienhausen/Aprueba-DBD). La base de la aplicación y el material original proceden de ese proyecto; el historial de GitHub conserva su autoría. En este fork se han añadido mejoras de instalación desde la raíz, validación de preguntas y actualización segura del contenido. Consulta la comparación entre repositorios para atribuir cambios concretos; no se reclama autoría del material original.
 
-Las actualizaciones descargan y validan primero. La sustitución de preguntas y su versión se hace en una transacción sin borrar respuestas ni sesiones. Si se elimina un ID con respuestas guardadas, la actualización se rechaza para conservar el progreso; mantén IDs estables.
+Las actualizaciones descargan y validan primero. La sustitución de preguntas y su versión se hace en una transacción. Los IDs conservados son estables; la actualización de julio de 2026 migra las respuestas de los duplicados a su copia conservada, traduciendo las letras por el texto de la opción. La pregunta añadida q_74 y sus respuestas se archivan en las tablas locales `retired_questions` y `retired_user_answers`, sin atribuir su progreso a otra pregunta. Las sesiones históricas se conservan. Si se elimina cualquier otro ID con respuestas guardadas, la actualización se rechaza.
 
 ## Índice
 
@@ -82,7 +82,7 @@ Campos de cada pregunta:
 | Campo | Qué es |
 |---|---|
 | `id` | Identificador único, p. ej. `q_501` (no debe repetirse). |
-| `number` | Número de la pregunta (solo informativo/orden). |
+| `number` | Número de la pregunta en el PDF oficial; determina el orden. |
 | `topicId` | A qué tema pertenece; debe coincidir con el `id` de un objeto en `topics`. |
 | `text` | Enunciado de la pregunta. |
 | `options` | Lista de opciones, cada una con `letter` (A, B, C...) y `text`. |
@@ -193,15 +193,18 @@ El script utiliza un perfil temporal y escribe sus capturas en `work/`.
 ### Auditoría de datos (julio de 2026)
 
 El PDF incluido, fechado el 11 de julio de 2026, contiene **521 preguntas**.
-El JSON conserva **538 entradas**: las 521 del PDF, 16 repeticiones y una
-pregunta añadida (`q_74`). Los IDs y los números de la aplicación se mantienen
-para conservar el historial; `number` no es una referencia al número del PDF.
-No se han eliminado duplicados ni permutado letras de opciones existentes.
-Los subtemas siguen el índice del PDF y los tests controlan su orden.
+El JSON contiene ahora **521 preguntas**, una por cada número del PDF, en su
+orden y subtema oficial. Se han eliminado 16 copias duplicadas y retirado la
+pregunta añadida `q_74`, que no tiene contrapartida en el documento. Sus datos
+y su historial se archivan localmente al actualizar; `q_515` conserva su ID
+y pasa al número 74 oficial. Las 24 entradas añadidas al final se recolocan
+sin cambiar sus IDs ni las letras de sus opciones. `DATA_VERSION` pasa de 19 a 20.
 
-El [informe de auditoría](docs/audit-aprueba-dbd.md) detalla las correcciones y
-las decisiones pendientes. `docs/audit-pdf-reference.json` es una referencia
-congelada para los tests, con la correspondencia entre IDs y números del PDF;
+El [informe de corrección de duplicados](docs/fix-preguntes-duplicades.md)
+incluye el contraste de cada pareja, los movimientos y la migración del progreso.
+El [informe de auditoría anterior](docs/audit-aprueba-dbd.md) documenta la
+instantánea histórica de 538 entradas. `docs/audit-pdf-reference.json` conserva
+las 521 referencias del PDF y la correspondencia histórica de IDs para los tests;
 no sustituye a `data/questions.json` como fuente editable. Si se cambia de
 edición, habrá que contrastar de nuevo el PDF y actualizar esa referencia.
 
