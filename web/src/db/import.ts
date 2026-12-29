@@ -7,11 +7,16 @@ import type { Database } from "sql.js";
 import type { QuestionsImport } from "../types";
 import { persistDb } from "./init";
 import { validateQuestionsImport } from "../types/validate-import";
+import { migrateDuplicateAnswers } from "./duplicate-question-ids";
+import { archiveNonPdfQuestion } from "./retired-question";
 
 export async function importFromJson(db: Database, data: QuestionsImport, version?: number): Promise<void> {
   validateQuestionsImport(data);
   db.run("BEGIN TRANSACTION");
   try {
+    db.run("PRAGMA defer_foreign_keys = ON");
+    migrateDuplicateAnswers(db, data.questions);
+    archiveNonPdfQuestion(db, data.questions);
     const referenced = db.exec("SELECT DISTINCT question_id FROM user_answers");
     const incoming = new Set(data.questions.map(q => q.id));
     for (const row of referenced[0]?.values ?? []) {

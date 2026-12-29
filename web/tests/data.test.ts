@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { validateQuestionsImport } from '../src/types/validate-import';
 import type { QuestionsImport } from '../src/types';
 import reference from '../../docs/audit-pdf-reference.json';
+import removed from './fixtures/duplicate-questions-v19.json';
 
 const canonical = readFileSync(new URL('../../data/questions.json', import.meta.url), 'utf8');
 const data: QuestionsImport = JSON.parse(canonical);
@@ -11,11 +12,13 @@ const normalize = (text: string) => [...text.replace(/ı/g, 'i').replace(/(?<=[A
   .filter(c => /[\p{L}\p{N}\p{S}]/u.test(c) || '-*/=<>[](){}|'.includes(c)).join('');
 
 describe('July 2026 dataset invariants', () => {
-  test('exactly 538 stable unique IDs and contiguous question numbers', () => {
-    expect(data.questions).toHaveLength(538);
-    expect(new Set(data.questions.map(q => q.id)).size).toBe(538);
-    expect(data.questions.map(q => q.id)).toEqual(Array.from({length:538}, (_, i) => `q_${i + 1}`));
-    expect(data.questions.map(q => q.number)).toEqual(Array.from({length:538}, (_, i) => i + 1));
+  test('exactly 521 stable unique IDs and contiguous PDF question numbers', () => {
+    expect(data.questions).toHaveLength(521);
+    expect(new Set(data.questions.map(q => q.id)).size).toBe(521);
+    const retiredIds = new Set(removed.map(q => q.id));
+    const expectedIds = reference.mapping.filter(m => !retiredIds.has(m.id)).map(m => m.id).sort();
+    expect(data.questions.map(q => q.id).sort()).toEqual(expectedIds);
+    expect(data.questions.map(q => q.number)).toEqual(Array.from({length:521}, (_, i) => i + 1));
   });
   test('all records pass the same validator used by CLI and imports', () => {
     expect(validateQuestionsImport(data)).toBe(true);
@@ -37,7 +40,7 @@ describe('July 2026 dataset invariants', () => {
   test('canonical and public copies are identical; data version advanced once', () => {
     expect(readFileSync(new URL('../public/data/questions.json', import.meta.url), 'utf8')).toBe(canonical);
     const bootstrap = readFileSync(new URL('../src/db/bootstrap.ts', import.meta.url), 'utf8');
-    expect(Number(bootstrap.match(/const DATA_VERSION = (\d+);/)![1])).toBeGreaterThanOrEqual(19);
+    expect(Number(bootstrap.match(/const DATA_VERSION = (\d+);/)![1])).toBe(20);
   });
   test('no blank, replacement, control or common mojibake characters', () => {
     for (const q of data.questions) {
@@ -56,38 +59,45 @@ describe('frozen PDF comparison', () => {
     expect(reference.items).toHaveLength(521);
     expect(reference.items.map(q => q.number)).toEqual(Array.from({length:521}, (_, i) => i+1));
   });
-  test('every source item is covered; only q_74 has no source counterpart', () => {
-    expect(new Set(reference.mapping.map(m => m.pdfNumber)).size).toBe(521);
-    const mapped = new Set(reference.mapping.map(m => m.id));
-    expect(data.questions.filter(q => !mapped.has(q.id)).map(q => q.id)).toEqual(['q_74']);
+  test('every PDF item is covered exactly once with its own number', () => {
+    const byId = new Map(reference.mapping.map(m => [m.id, m.pdfNumber]));
+    const numbers = data.questions.map(q => byId.get(q.id));
+    expect(numbers).toEqual(reference.items.map(q => q.number));
+    expect(new Set(numbers).size).toBe(521);
   });
   test('all mapped stems options correct answer content and topic match the PDF', () => {
-    const byId = new Map(data.questions.map(q => [q.id,q]));
-    for (const m of reference.mapping) {
-      const q = byId.get(m.id)!;
-      const source = reference.items[m.pdfNumber - 1];
+    const byId = new Map(reference.mapping.map(m => [m.id, m.pdfNumber]));
+    for (const q of data.questions) {
+      const source = reference.items[byId.get(q.id)! - 1];
       // Reviewed orthographic correction of the PDF's "Els index tipus hash".
-      let stem = m.id === 'q_384' ? q.text.replace('índexs', 'index') : q.text;
-      if (m.id === 'q_167') stem = stem.replace('n-dimensional', 'ndimensional');
-      if (m.id === 'q_475') stem = stem.replace('multi-versió', 'multiversió');
+      let stem = q.id === 'q_384' ? q.text.replace('índexs', 'index') : q.text;
+      if (q.id === 'q_167') stem = stem.replace('n-dimensional', 'ndimensional');
+      if (q.id === 'q_475') stem = stem.replace('multi-versió', 'multiversió');
+      expect(q.number).toBe(source.number);
       expect(normalize(stem)).toBe(source.stem);
       expect(q.options.map(o => normalize(o.text)).sort()).toEqual(source.options);
       expect(normalize(q.options.find(o => o.letter === q.correctLetter)!.text)).toBe(source.correct);
       expect(q.topicId).toBe(source.topicId);
     }
   });
-  test('only the 16 documented repeated source items remain', () => {
-    const groups = new Map<number, string[]>();
-    for (const m of reference.mapping) groups.set(m.pdfNumber, [...(groups.get(m.pdfNumber) ?? []), m.id]);
-    expect([...groups.values()].filter(ids => ids.length > 1)).toEqual([
-      ['q_211','q_217'], ['q_216','q_222'], ['q_220','q_226'], ['q_221','q_227'],
-      ['q_229','q_235'], ['q_255','q_261'], ['q_276','q_282'], ['q_311','q_317'],
-      ['q_319','q_325'], ['q_377','q_384'], ['q_402','q_409'], ['q_406','q_413'],
-      ['q_439','q_446'], ['q_461','q_468'], ['q_492','q_499'], ['q_493','q_500'],
-    ]);
-    const signature = (q: QuestionsImport['questions'][number]) => JSON.stringify([normalize(q.text), q.options.map(o => normalize(o.text)).sort()]);
+  test('no real duplicates remain, including the reviewed index/índexs variant', () => {
+    const signature = (q: QuestionsImport['questions'][number]) => JSON.stringify([normalize(q.text.replace(/índexs/g, 'index')), q.options.map(o => normalize(o.text)).sort()]);
     const actualGroups = new Map<string,string[]>();
     for (const q of data.questions) actualGroups.set(signature(q), [...(actualGroups.get(signature(q)) ?? []),q.id]);
-    expect([...actualGroups.values()].filter(ids => ids.length > 1)).toEqual([...groups.values()].filter(ids => ids.length > 1 && !ids.includes('q_384')));
+    expect([...actualGroups.values()].filter(ids => ids.length > 1)).toEqual([]);
+  });
+  test('shared stems with distinct options are preserved as separate PDF questions', () => {
+    for (const ids of [['q_2','q_3','q_4'], ['q_43','q_45']]) {
+      const group = data.questions.filter(q => ids.includes(q.id));
+      expect(group.map(q => q.id)).toEqual(ids);
+      expect(new Set(group.map(q => q.options.map(o => normalize(o.text)).sort().join('|'))).size).toBe(ids.length);
+      expect(group.map(q => q.number)).toEqual(ids.map(id => Number(id.slice(2))));
+    }
+  });
+  test('the six more complete explanations are copied verbatim from existing records', () => {
+    const exceptions = { q_217:'q_211', q_222:'q_216', q_226:'q_220', q_325:'q_319', q_384:'q_377', q_409:'q_402' };
+    for (const [id, sourceId] of Object.entries(exceptions)) {
+      expect(data.questions.find(q => q.id === id)!.explicacion).toBe(removed.find(q => q.id === sourceId)!.explicacion);
+    }
   });
 });

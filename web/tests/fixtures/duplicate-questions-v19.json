@@ -1,0 +1,440 @@
+[
+  {
+    "id": "q_211",
+    "number": 211,
+    "topicId": "5.5",
+    "text": "JSON és un model de base de dades semi-estructurat.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cert"
+      },
+      {
+        "letter": "B",
+        "text": "Fals"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "**Resum ràpid:** Correcta **A (Cert)**: JSON també és un model semiestructurat.\n\n**Explicació detallada:** Com XML, JSON permet objectes i arrays niats amb camps opcionals i variables entre documents: estructura parcial i flexible, típica del model semiestructurat.\n\n**Anàlisi de les opcions:** **A (Cert):** correcta. **B (Fals):** incorrecte.\n\n**Regla per recordar:** JSON = semiestructurat (com XML).",
+    "expectedTargetId": "q_217",
+    "expectedLetters": {
+      "A": "A",
+      "B": "B"
+    }
+  },
+  {
+    "id": "q_216",
+    "number": 216,
+    "topicId": "5.5",
+    "text": "El principal propòsit de niuar diferents instàncies en un mateix document JSON és evitar joins.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cert"
+      },
+      {
+        "letter": "B",
+        "text": "Fals"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "**Resum ràpid:** Correcta **A (Cert)**: el propòsit principal de niuar instàncies en un document JSON és evitar joins.\n\n**Explicació detallada:** En lloc de relacionar col·leccions amb joins costosos o inexistents, s’incrusten les dades que es llegeixen juntes dins del mateix document (desnormalització deliberada).\n\n**Anàlisi de les opcions:** **A (Cert):** correcta — anti-join per localitat. **B (Fals):** incorrecte.\n\n**Regla per recordar:** Niuament JSON = evitar joins / lectura local.",
+    "expectedTargetId": "q_222",
+    "expectedLetters": {
+      "A": "A",
+      "B": "B"
+    }
+  },
+  {
+    "id": "q_220",
+    "number": 220,
+    "topicId": "5.6",
+    "text": "El tipus JSONB de PostgreSQL elimina claus duplicades al document.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cert"
+      },
+      {
+        "letter": "B",
+        "text": "Fals"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "**Resum ràpid:** Correcta **A (Cert)**: `JSONB` elimina les claus duplicades del document.\n\n**Explicació detallada:** En convertir a `jsonb`, si hi ha claus repetides se’n queda una (típicament la darrera) i es descarten les altres; el format binari no admet duplicats de clau.\n\n**Anàlisi de les opcions:** **A (Cert):** correcta. **B (Fals):** incorrecte.\n\n**Regla per recordar:** JSONB = sense claus duplicades.",
+    "expectedTargetId": "q_226",
+    "expectedLetters": {
+      "A": "A",
+      "B": "B"
+    }
+  },
+  {
+    "id": "q_221",
+    "number": 221,
+    "topicId": "6.1",
+    "text": "¿Quin NO és un dels quatre nivells de l’arquitectura ANSI/SPARC?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Lògic"
+      },
+      {
+        "letter": "B",
+        "text": "External"
+      },
+      {
+        "letter": "C",
+        "text": "Conceptual"
+      },
+      {
+        "letter": "D",
+        "text": "Internal"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "**Resum ràpid:** Correcta **A (Lògic)**: ANSI/SPARC defineix External, Conceptual i Internal; «lògic» no és un nivell d’aquesta arquitectura.\n\n**Explicació detallada:** L’arquitectura ANSI/SPARC separa tres nivells: **external** (vistes d’usuari), **conceptual** (esquema global) i **internal** (emmagatzematge físic). «Esquema lògic» s’usa en el disseny (traducció al model relacional), però no és un quart nivell ANSI/SPARC. L’enunciat parla de «quatre» opcions possibles; l’intrús és «Lògic».\n\n**Anàlisi de les opcions:** **A (Lògic):** correcta — no és nivell ANSI/SPARC. **B (External)**, **C (Conceptual)** i **D (Internal):** sí que ho són.\n\n**Regla per recordar:** ANSI/SPARC = External + Conceptual + Internal (mai «lògic» com a nivell).",
+    "expectedTargetId": "q_227",
+    "expectedLetters": {
+      "A": "C",
+      "B": "D",
+      "C": "A",
+      "D": "B"
+    }
+  },
+  {
+    "id": "q_229",
+    "number": 229,
+    "topicId": "6.1",
+    "text": "¿Quan es dóna el problema de View expansion?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Quan modifiquem una taula"
+      },
+      {
+        "letter": "B",
+        "text": "Quan consultem una vista"
+      },
+      {
+        "letter": "C",
+        "text": "Quan modifiquem una vista"
+      },
+      {
+        "letter": "D",
+        "text": "Quan consultem una taula"
+      }
+    ],
+    "correctLetter": "B",
+    "explicacion": "**Resum ràpid:** Correcta **B (Quan consultem una vista)**: view expansion es dispara en un `SELECT` sobre una vista no materialitzada.\n\n**Explicació detallada:** El SGBD agafa la consulta, troba el nom de la vista i el substitueix per la `SELECT` del catàleg. Passa en consulta de vista, no en modificar taules ni en consultar una taula.\n\n**Anàlisi de les opcions:** **B:** moment correcte. **A/C:** view updating / update through views. **D:** no implica expansió.\n\n**Regla per recordar:** Consultar vista (no mat.) → View expansion.",
+    "expectedTargetId": "q_235",
+    "expectedLetters": {
+      "A": "C",
+      "B": "D",
+      "C": "B",
+      "D": "A"
+    }
+  },
+  {
+    "id": "q_255",
+    "number": 255,
+    "topicId": "6.5",
+    "text": "¿Quin NO és un dels requisits per a poder rescriure una consulta en termes d’una vista materialitzada?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Les taules utilitzades a la consulta han de ser un subconjunt de les que hi ha a la vista"
+      },
+      {
+        "letter": "B",
+        "text": "El predicat de la consulta ha d’estar subsumit pel de la vista"
+      },
+      {
+        "letter": "C",
+        "text": "El nivell d’agregació de la consulta ha de ser tan alt o més que el de la vista"
+      },
+      {
+        "letter": "D",
+        "text": "Els agregats de la consulta han de coincidir o ser calculables a partir dels de la vista"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "La resposta correcta és A. Les transparències de Query rewriting només demanen tres requisits: que el predicat de la consulta estigui subsumit pel de la vista, que el nivell d'agregació de la consulta sigui tan alt o més que el de la vista, i que els agregats coincideixin o es puguin calcular a partir dels de la vista. Que les taules de la consulta siguin un subconjunt de les de la vista no és cap d'aquests requisits, i per això A és l'opció que NO ho és.",
+    "expectedTargetId": "q_261",
+    "expectedLetters": {
+      "A": "B",
+      "B": "A",
+      "C": "D",
+      "D": "C"
+    }
+  },
+  {
+    "id": "q_276",
+    "number": 276,
+    "topicId": "7.3",
+    "text": "Les estructures d’accés (es a dir, els índexs) són ... respecte a les taules.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Complementàries"
+      },
+      {
+        "letter": "B",
+        "text": "Redundants"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "**Resum ràpid:** La resposta és **A (Complementàries)**: els índexs complementen les taules com a estructures d’accés; no substitueixen les dades base.\n\n**Explicació detallada:** La taula guarda les files; l’índex afegeix un camí alternatiu per trobar-les més ràpid. Són estructures d’accés complementàries a l’organització de la taula.\n\n**Anàlisi de les opcions:** **A** és el terme del curs. **B (Redundants)** s’usa a vegades intuïtivament (dupliquen claus), però la resposta correcta aquí és complementàries.\n\n**Regla per recordar:** Índexs ↔ estructures d’accés complementàries a les taules.",
+    "expectedTargetId": "q_282",
+    "expectedLetters": {
+      "A": "B",
+      "B": "A"
+    }
+  },
+  {
+    "id": "q_311",
+    "number": 311,
+    "topicId": "8.1",
+    "text": "¿En quina posició se situa l’optimització dins del procés de processament de consultes que du a terme el gestor de consultes?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Primera"
+      },
+      {
+        "letter": "B",
+        "text": "Segona"
+      },
+      {
+        "letter": "C",
+        "text": "Tercera"
+      },
+      {
+        "letter": "D",
+        "text": "Última"
+      }
+    ],
+    "correctLetter": "D",
+    "explicacion": "**Resum ràpid:** La resposta és **D (Última)**: dins del processament de consultes del gestor, l’optimització és l’última fase abans de passar a l’execució.\n\n**Explicació detallada:** El gestor de consultes analitza sintàcticament i semànticament l’SQL, comprova permisos i només després busca un pla d’accés. L’optimització transforma la consulta ja validada en un pla procedural; tot el que ve després (generació de codi / execution manager) ja és execució, no “més optimització”. Per això, entre les posicions del procés de processament, se situa a l’**última**.\n\n**Anàlisi de les opcions:** **A Primera** i **B Segona** situarien l’optimització abans d’analitzar o validar la consulta, cosa impossible. **C Tercera** encara deixa fases de planificació després; al model del curs, un cop acaba l’optimització ja no hi ha una altra fase de processament abans d’executar. **D Última** és la correcta.\n\n**Regla per recordar:** Procés: anàlisi → semàntica/permisos → **optimització (última)** → execució.",
+    "expectedTargetId": "q_317",
+    "expectedLetters": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D"
+    }
+  },
+  {
+    "id": "q_319",
+    "number": 319,
+    "topicId": "8.2",
+    "text": "L’optimització semàntica pot fer que el cost d’execució d’una consulta sigui zero.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cert"
+      },
+      {
+        "letter": "B",
+        "text": "Fals"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "**Resum ràpid:** L’enunciat és **cert (A)**: la semàntica pot deixar el cost d’execució a **zero**.\n\n**Explicació detallada:** Si les restriccions fan el predicat **insatisfactible** (p. ex. edat > 18 AND edat < 10, o contradicció amb un CHECK), l’optimitzador conclou resultat buit **sense llegir cap dada**. El pla pot ser “retorna ∅” amb cost I/O nul.\n\n**Anàlisi de les opcions:** **A Cert** és correcta. **B Fals** negaria aquest cas límit clàssic del curs.\n\n**Regla per recordar:** Contradicció semàntica → resultat buit → **cost 0**.",
+    "expectedTargetId": "q_325",
+    "expectedLetters": {
+      "A": "A",
+      "B": "B"
+    }
+  },
+  {
+    "id": "q_377",
+    "number": 377,
+    "topicId": "9.2",
+    "text": "Els index tipus hash serveixen per avaluar clàusules lògiques només amb comparacions per igualtat.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cert"
+      },
+      {
+        "letter": "B",
+        "text": "Fals"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "**Resum ràpid:** L’enunciat és **cert (A)**: hash **només** per **igualtat**.\n\n**Explicació detallada:** La funció hash no preserva ordre: no pots recorrer un rang. Només localitzes el bucket de A=v.\n\n**Anàlisi de les opcions:** **A Cert** correcta. **B Fals** atribuiria rangs al hash.\n\n**Regla per recordar:** Hash → **només =** (i IN com a varies =).",
+    "expectedTargetId": "q_384",
+    "expectedLetters": {
+      "A": "A",
+      "B": "B"
+    }
+  },
+  {
+    "id": "q_402",
+    "number": 402,
+    "topicId": "10.2",
+    "text": "L’algorisme de Block Nested Loops sempre es pot utilitzar.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cert"
+      },
+      {
+        "letter": "B",
+        "text": "Fals"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "**Resum ràpid:** Correcta **A (Cert)**: Block Nested Loops és l’algorisme «sempre aplicable» (sense precondicions d’índex ni d’igualtat).\n\n**Explicació detallada:** BNL llegeix blocs (o chunks) de l’externa, els manté a memòria i escaneja l’interna contrastant. No cal índex, ni ordenació prèvia, ni que el predicat sigui igualtat. Per això sempre es pot fer servir (encara que no sempre sigui el més barat).\n\n**Anàlisi de les opcions:** **A Cert**: correcte — universalment aplicable. **B Fals**: incorrecte.\n\n**Regla per recordar:** BNL = fallback universal del join.",
+    "expectedTargetId": "q_409",
+    "expectedLetters": {
+      "A": "A",
+      "B": "B"
+    }
+  },
+  {
+    "id": "q_406",
+    "number": 406,
+    "topicId": "10.3",
+    "text": "L’algorisme de Hash-join requereix l’existència d’un índex tipus hash a priori.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cert"
+      },
+      {
+        "letter": "B",
+        "text": "Fals"
+      }
+    ],
+    "correctLetter": "B",
+    "explicacion": "**Resum ràpid:** Correcta **B (Fals)**: Hash-join construeix el hash en temps d’execució; no cal índex hash previ.\n\n**Explicació detallada:** L’algorisme llegeix la build input, crea una taula hash a memòria (o particions) i després fa probe amb l’altra. L’índex hash físic a priori és una altra estructura d’accés, no un prerequisit del Hash-join.\n\n**Anàlisi de les opcions:** **A Cert**: incorrecte. **B Fals**: correcte — hash «on the fly».\n\n**Regla per recordar:** Hash-join ≠ índex hash: un és algorisme, l’altre és estructura.",
+    "expectedTargetId": "q_413",
+    "expectedLetters": {
+      "A": "A",
+      "B": "B"
+    }
+  },
+  {
+    "id": "q_439",
+    "number": 439,
+    "topicId": "11.3",
+    "text": "¿Quin tipus d’índex és millor en cas que l’atribut indexat tingui moltes repeticions?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Bitmap"
+      },
+      {
+        "letter": "B",
+        "text": "Hash"
+      },
+      {
+        "letter": "C",
+        "text": "Cluster"
+      },
+      {
+        "letter": "D",
+        "text": "Arbre"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "**Resum ràpid:** Correcta **A (Bitmap)**: moltes repeticions (baixa cardinalitat) és l’escenari ideal del bitmap.\n\n**Explicació detallada:** Pocs valors distint → pocs vectors densos i compressibles. Hash i arbre sofreixen amb llistes RID llarguíssimes; el cluster ordena però no substitueix el bitmap per predicats analítics.\n\n**Anàlisi de les opcions:** **A Bitmap**: correcta. **B/C/D**: no són l’elecció típica per alta repetició.\n\n**Regla per recordar:** Moltes repeticions → bitmap.",
+    "expectedTargetId": "q_446",
+    "expectedLetters": {
+      "A": "C",
+      "B": "D",
+      "C": "A",
+      "D": "B"
+    }
+  },
+  {
+    "id": "q_461",
+    "number": 461,
+    "topicId": "12.1",
+    "text": "El nivell d’aïllament read uncommitted només bloqueja escriptures.",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Cert"
+      },
+      {
+        "letter": "B",
+        "text": "Fals"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "**Resum ràpid:** Correcta **A (Cert)**: READ UNCOMMITTED només aplica bloquejos d’escriptura (les lectures no bloquegen).\n\n**Explicació detallada:** A aquest nivell es permeten dirty reads: les lectures no prenen locks compartits. Les escriptures sí es bloquegen entre elles per evitar lost updates bàsics. És el nivell més permissiu.\n\n**Anàlisi de les opcions:** **A Cert**: correcte. **B Fals**: incorrecte.\n\n**Regla per recordar:** RU: sense locks de lectura; sí locks d’escriptura.",
+    "expectedTargetId": "q_468",
+    "expectedLetters": {
+      "A": "A",
+      "B": "B"
+    }
+  },
+  {
+    "id": "q_492",
+    "number": 492,
+    "topicId": "12.3",
+    "text": "¿Quina de les quatre propietats ACID està relacionada principalment amb la restauració?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Atomicitat"
+      },
+      {
+        "letter": "B",
+        "text": "Consistència"
+      },
+      {
+        "letter": "C",
+        "text": "Aïllament"
+      },
+      {
+        "letter": "D",
+        "text": "Durabilitat"
+      }
+    ],
+    "correctLetter": "A",
+    "explicacion": "**Resum ràpid:** Correcta **A (Atomicitat)**: la restauració (undo després de crash/abort) garanteix «tot o res».\n\n**Explicació detallada:** Atomicitat: si la TX no fa commit, cap dels seus efectes no ha de romandre. El recovery fa UNDO de TX incompletes. (La durabilitat és més de REDO/reconstrucció de commits.)\n\n**Anàlisi de les opcions:** **A Atomicitat**: correcta. **B/C/D**: no són el focus de la restauració.\n\n**Regla per recordar:** Restauració ↔ Atomicitat (UNDO).",
+    "expectedTargetId": "q_499",
+    "expectedLetters": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D"
+    }
+  },
+  {
+    "id": "q_493",
+    "number": 493,
+    "topicId": "12.3",
+    "text": "¿Quina de les quatre propietats ACID està relacionada principalment amb la reconstrucció?",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Atomicitat"
+      },
+      {
+        "letter": "B",
+        "text": "Consistència"
+      },
+      {
+        "letter": "C",
+        "text": "Aïllament"
+      },
+      {
+        "letter": "D",
+        "text": "Durabilitat"
+      }
+    ],
+    "correctLetter": "D",
+    "explicacion": "**Resum ràpid:** La reconstrucció després d’una pèrdua de medi s’associa a la Durabilitat (D).\n\n**Explicació detallada:** ACID: la durabilitat exigeix que els canvis comesos sobrevisquin a fallades. La reconstrucció (backup + REDO del log) recupera precisament aquests commits. L’atomicitat mira UNDO de transaccions no comeses; consistència i aïllament no són el focus de la media recovery.\n\n**Anàlisi de les opcions:** A (Atomicitat) → restauració/UNDO; B i C no expliquen la reconstrucció de medi; D (Durabilitat) és la propietat adequada.\n\n**Regla per recordar:** Reconstrucció (backup+REDO) ↔ Durabilitat.",
+    "expectedTargetId": "q_500",
+    "expectedLetters": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D"
+    }
+  }
+]
