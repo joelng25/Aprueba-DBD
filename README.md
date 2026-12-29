@@ -6,6 +6,10 @@ Esta guía explica cómo mantener el contenido (añadir/editar preguntas y gener
 
 La web muestra las opciones de respuesta en un orden aleatorio para cada pregunta; sus letras y la respuesta correcta se conservan para corregirlas correctamente.
 
+También puedes responder con las teclas 1, 2, 3… de la fila de números o del teclado numérico: cada número corresponde a la posición visible indicada junto a la opción, aunque las letras estén mezcladas. Los números se desactivan al responder.
+
+Para navegar, usa la flecha izquierda o A para ir a la anterior, y la flecha derecha o D para ir a la siguiente. Estas teclas ejecutan la misma acción que los botones disponibles, conservan las respuestas al volver y nunca abren «Veure resultat». En Flash con corrección inmediata se ignora la navegación manual, también durante los 800 ms del avance automático. Con corrección al final, D o la flecha derecha funcionan solo cuando aparece «Següent →». Ningún atajo actúa mientras escribes en un campo editable o mantienes Ctrl, Alt, Meta o Shift; Tab y Escape conservan su función.
+
 ## Origen y aportación
 
 Este repositorio es un fork de [HugoNienhausen/Aprueba-DBD](https://github.com/HugoNienhausen/Aprueba-DBD). La base de la aplicación y el material original proceden de ese proyecto; el historial de GitHub conserva su autoría. En este fork se han añadido mejoras de instalación desde la raíz, validación de preguntas y actualización segura del contenido. Consulta la comparación entre repositorios para atribuir cambios concretos; no se reclama autoría del material original.
