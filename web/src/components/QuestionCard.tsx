@@ -3,7 +3,7 @@
  */
 
 import ExplanationBlock from "./ExplanationBlock";
-import type { Question, OptionLetter } from "../types";
+import type { Question, QuestionOption, OptionLetter } from "../types";
 import { useEffect, useMemo } from "react";
 
 interface QuestionCardProps {
@@ -31,6 +31,13 @@ function getOptionState(
   return undefined;
 }
 
+function isTrueFalseOptions(options: QuestionOption[]): boolean {
+  if (options.length !== 2) return false;
+  const texts = options.map(option => option.text.trim().toLowerCase());
+  return texts.some(text => /^(cert|true|vertader|verdader|verdadero)$/.test(text)) &&
+    texts.some(text => /^(fals|false|falso)$/.test(text));
+}
+
 function shuffleOptions<T>(options: T[]): T[] {
   const shuffled = [...options];
   for (let i = shuffled.length - 1; i > 0; i -= 1) {
@@ -53,7 +60,7 @@ export default function QuestionCard({
   const answered = selectedLetter !== null;
   const showFeedback = showCorrectAnswer && answered;
   const options = useMemo(
-    () => shuffleOptions(question.options),
+    () => isTrueFalseOptions(question.options) ? question.options : shuffleOptions(question.options),
     [question.id, question.options]
   );
 

@@ -83,6 +83,43 @@ async function press(key: string, init: KeyboardEventInit = {}, target: EventTar
 const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('.option-btn')];
 
 describe('QuestionCard numeric shortcuts', () => {
+  test.each([
+    ['Cert', 'Fals'],
+    ['Cert', 'False'],
+    ['True', 'False'],
+    [' false ', ' TRUE '],
+  ])('preserves true/false option order for %s / %s and selects by position', async (first, second) => {
+    const binary: Question = { ...question, options: [
+      { letter: 'A', text: first }, { letter: 'B', text: second },
+    ] };
+    await mount({ current: binary });
+    expect(buttons().map(button => button.querySelector('strong')!.textContent)).toEqual(['A.', 'B.']);
+    await press('2');
+    expect(selections).toEqual(['B']);
+    expect(buttons()[1].dataset.state).toBe('correct');
+    expect(buttons().map(button => button.querySelector('strong')!.textContent)).toEqual(['A.', 'B.']);
+    expect(binary.options.map(option => option.text)).toEqual([first, second]);
+  });
+
+  test('keeps true/false order when feedback is deferred', async () => {
+    await mount({ flash: true, current: { ...question, options: [
+      { letter: 'A', text: 'Cert' }, { letter: 'B', text: 'False' },
+    ] } });
+    await press('1');
+    expect(selections).toEqual(['A']);
+    expect(buttons().map(button => button.querySelector('strong')!.textContent)).toEqual(['A.', 'B.']);
+    expect(container.querySelector('[role="status"]')).toBeNull();
+  });
+
+  test('still shuffles other two-option questions', async () => {
+    await mount({ current: { ...question, options: [
+      { letter: 'A', text: 'Operational' }, { letter: 'B', text: 'Decisional' },
+    ] } });
+    expect(buttons().map(button => button.querySelector('strong')!.textContent)).toEqual(['B.', 'A.']);
+    await press('1');
+    expect(selections).toEqual(['B']);
+  });
+
   test('1 selects the first visible shuffled option and keeps letters and shortcut labels', async () => {
     await mount();
     expect(buttons().map(button => button.querySelector('strong')!.textContent)).toEqual(['B.', 'C.', 'A.']);
